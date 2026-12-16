@@ -1,0 +1,88 @@
+\section{Data and study design}\label{sec:data}
+
+\subsection{Universe}
+The free data available for European or US single stocks fail a pre-specified feasibility gate,
+mainly because delisted firms and their delisting returns are missing (deviation D-002). The
+primary design (R3) therefore uses the 49 value-weighted industry portfolios of Kenneth French's
+data library, daily and monthly, converted to euros with ECB reference rates. French builds them
+from CRSP including delisted firms, and assigns firms to industries with the SIC code in force at
+the time, so there is no survivorship bias at the asset level.
+
+\begin{assumption}[Tradability]\label{ass:etf}
+Each industry, and the market, is traded through a hypothetical plan-eligible UCITS ETF that
+replicates it exactly, with the stated TER and no tracking error. Real sector ETFs exist mostly from
+2015 and for about eleven sectors; the assumption is the price of a long, survivorship-free sample.
+\end{assumption}
+
+Before 1999 the data are in US dollars and are used for training forecasts only. This is
+harmless for the target used:
+
+\begin{lemma}[Currency neutrality of the rank target]\label{lem:fx}
+Let $X_t$ be the EUR price of one USD. The cross-sectionally demeaned EUR return satisfies
+$\tilde r^{EUR}_{i,t+1}=(X_{t+1}/X_t)\,\tilde r^{USD}_{i,t+1}$, so its cross-sectional ranks
+equal those of the USD return.
+\end{lemma}
+\begin{proof}
+$r^{EUR}_i=(1+r^{USD}_i)X_{t+1}/X_t-1$, hence
+$r^{EUR}_i-\bar r^{EUR}=(X_{t+1}/X_t)(r^{USD}_i-\bar r^{USD})$, a common positive multiple.
+\end{proof}
+
+\subsection{Point-in-time handling and the holdout}
+All sources were downloaded once on 2026-11-19 and hashed; the last complete month is
+$M_{end}=$ 2026-09. Characteristics are cross-sectionally normalized with month-$t$ data only;
+book-to-market is used from July of year $t$ following the Fama--French convention (a modeling
+assumption). The final 36 months up to $M_{end}$ form the holdout $\Hblk$ (2023-10 to 2026-09),
+fixed in configuration at snapshot time. Every data read passes through a guard that drops rows
+touching $\Hblk$; the holdout was opened once, by a single script that refuses to run unless a
+committed freeze file is unchanged and no code has changed since the freeze.
+
+\subsection{Samples}
+\begin{center}
+\small
+\begin{tabular}{lll}
+\toprule
+Block & Months & Use \\
+\midrule
+Training pre-sample & 1970-01 to 1999-12 (USD) & model fitting only \\
+Out-of-sample forecasts $\mathcal O$ & feature months 2000-01 to 2023-08 & Layer A (H1, H2) \\
+Calibration $\Kblk$ & bundle months 2000-02 to 2011-12 (143) & policy parameters \\
+Evaluation $\Eblk$ & bundle months 2012-01 to 2023-09 (141) & Layer C (H4, H5) \\
+Holdout $\Hblk$ & 2023-10 to 2026-09 (36) & one final, descriptive run \\
+\bottomrule
+\end{tabular}
+\end{center}
+A \emph{bundle} of month $m$ is the daily EUR returns of $m$ together with the forecast, target and
+covariance formed at origin $m-1$; resampling whole bundles keeps each forecast paired with the
+month it forecasts.
+
+\subsection{Pre-registration and the experiment log}
+Before any out-of-sample evaluation, the hypotheses, estimands, test levels, multiplicity
+families, the model-selection rule, the calibration rule for policy parameters, the bootstrap
+budget and the holdout procedure were registered. Eleven later deviations (D-001 to D-011) were
+logged and approved before the evaluation each could affect (\cref{app:deviations}). Every run
+that produced an out-of-sample number was appended to an experiment log \emph{before} its result
+was inspected; the log counts the configurations tried and feeds the deflated Sharpe ratio
+(\cref{sec:results}).
+
+The study has three layers. Layer A measures forecast quality; Layer B, frictionless portfolio
+value, was planned but not run as a separate layer; the frictionless counterfactual enters
+only through the Shapley decomposition of \cref{sec:results}. Layer C measures the after-tax value of each policy under all
+frictions. The hypotheses are:
+\begin{hypothesis}[H1]
+Each of 8 industry characteristics has non-zero mean rank IC with next-month demeaned EUR returns
+(two-sided, Holm over 8; D-004). \emph{H1-model:} the M3 (ridge) and M5 (LightGBM) forecasts have
+positive mean IC (one-sided, Holm over 2).
+\end{hypothesis}
+\begin{hypothesis}[H2]
+LightGBM has lower expected monthly cross-sectional squared error than ridge and than elastic net
+(one-sided Diebold--Mariano, Holm over 2).
+\end{hypothesis}
+\begin{hypothesis}[H4]
+For $j\in\{\mathrm{P2},\mathrm{P3}\}$, $\Delta_j(C_0)=\CE^{j}_5(C_0)-\CE^{\mathrm{P0}}_5(C_0)\neq0$;
+simultaneous over $\mathcal C$, level $0.05/2$ per policy (D-008).
+\end{hypothesis}
+\begin{hypothesis}[H5]
+$\CE^{\mathrm{P3}}_5(C_0)-\CE^{\mathrm{P1}}_5(C_0)>0$; simultaneous over $\mathcal C$ at 0.05.
+\end{hypothesis}
+H3, on deep volatility models, belongs to the advanced scope and was not run. The pre-registration
+makes no equivalence claim for any hypothesis.

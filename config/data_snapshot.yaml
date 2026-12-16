@@ -1,0 +1,6 @@
+snapshot_date: '2026-11-19'
+manifest_sha256: 7ae6f7a04c4ac39719161d90de15b109230578ef1925cdb2cb7f08c814c98a17
+m_end: 2026-09
+holdout_start: 2023-10
+holdout_end: 2026-09
+written_utc: '2026-11-19T20:54:23+00:00'

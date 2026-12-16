@@ -1,0 +1,67 @@
+provenance:
+  git_hash: 1227425308159f03c82da048b7f4163ffaf4b706
+  config_hash: 00665a954b54647e
+  data_snapshot_hash: b0be024980830195
+c0: 1000.0
+paths: 500
+mean_block: 2.0
+table:
+  0:
+    ce: 17082.9329753829
+    se: 351.06968152966857
+    minus_p2: 0.0
+    minus_p2_se: 0.0
+    band_months_mean: 0.0
+    violations: 0
+  1:
+    ce: 14179.46418047572
+    se: 275.02107216534756
+    minus_p2: -2903.4687949071813
+    minus_p2_se: 174.78350014304405
+    band_months_mean: 49.166
+    violations: 0
+  3:
+    ce: 12993.688588132894
+    se: 223.21662332820904
+    minus_p2: -4089.244387250006
+    minus_p2_se: 216.1946356796187
+    band_months_mean: 91.788
+    violations: 0
+  6:
+    ce: 12547.768854538002
+    se: 217.2126624886326
+    minus_p2: -4535.164120844898
+    minus_p2_se: 227.6271206497044
+    band_months_mean: 102.144
+    violations: 0
+  12:
+    ce: 12731.880970083965
+    se: 205.7161570531794
+    minus_p2: -4351.052005298936
+    minus_p2_se: 216.8067358127456
+    band_months_mean: 103.328
+    violations: 0
+  24:
+    ce: 13076.896736197194
+    se: 212.34824091319248
+    minus_p2: -4006.036239185707
+    minus_p2_se: 206.30918336428147
+    band_months_mean: 97.518
+    violations: 0
+ties:
+- 0
+argmax: 0
+selected_h: 0
+run_h: 1
+fresh:
+  seed: 20261217
+  P2:
+    ce: 16443.449273910737
+    se: 395.4455265998987
+    minus_p2: 0.0
+    minus_p2_se: 0.0
+  P5(h=1):
+    ce: 13835.451440549747
+    se: 385.4218592761347
+    minus_p2: -2607.9978333609906
+    minus_p2_se: 251.15748285684876

@@ -1,0 +1,24 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - name: Install (locked)
+        run: uv sync --locked
+      - name: Lint
+        run: uv run --frozen ruff check
+      - name: Format
+        run: uv run --frozen ruff format --check
+      - name: Types
+        run: uv run --frozen mypy
+      - name: Tests (network disabled)
+        run: uv run --frozen pytest

@@ -1,0 +1,81 @@
+\section{Proofs}\label{app:proofs}
+
+\begin{proof}[Proof of \cref{lem:target}]
+The objective is continuous and strictly concave, since its Hessian is $-\gamma\hat\Sigma\prec0$,
+and $\Delta_N$ is compact and convex; so a maximizer exists and is unique. On $\Delta_N$,
+$(\hat\mu+c\mathbf 1)^\top w=\hat\mu^\top w+c$, so the objective changes by a constant.
+\end{proof}
+
+\begin{proof}[Proof of \cref{lem:stab}]
+The optimality conditions of the concave problem on the convex set $\Delta_N$ are
+$(\gamma\hat\Sigma w^{(j)}-\hat\mu^{(j)})^\top(v-w^{(j)})\ge0$ for all $v\in\Delta_N$. Put
+$v=w^{(2)}$ in the condition for $j=1$ and $v=w^{(1)}$ in that for $j=2$, and add: with
+$\Delta w=w^{(1)}-w^{(2)}$ and $\Delta\mu=\hat\mu^{(1)}-\hat\mu^{(2)}$,
+$\gamma\,\Delta w^\top\hat\Sigma\Delta w\le\Delta\mu^\top\Delta w\le\|\Delta\mu\|_2\|\Delta w\|_2$.
+Since $\Delta w^\top\hat\Sigma\Delta w\ge\lambda_{\min}\|\Delta w\|_2^2$, dividing by
+$\gamma\lambda_{\min}\|\Delta w\|_2$ (the case $\Delta w=0$ is trivial) gives the bound.
+\end{proof}
+
+\begin{lemma}[Computing the transfer coefficient without an inverse]\label{lem:tc}
+Let $\hat\Sigma=LL^\top$ be the Cholesky factorization. Then
+$TC=(L^\top\Delta w)^\top(L^{-1}\alpha)/(\|L^\top\Delta w\|_2\|L^{-1}\alpha\|_2)$.
+\end{lemma}
+\begin{proof}
+$(L^\top\Delta w)^\top(L^{-1}\alpha)=\Delta w^\top\alpha$,
+$\|L^\top\Delta w\|_2^2=\Delta w^\top\hat\Sigma\Delta w$, and
+$\|L^{-1}\alpha\|_2^2=\alpha^\top L^{-\top}L^{-1}\alpha=\alpha^\top\hat\Sigma^{-1}\alpha$.
+$L^{-1}\alpha$ is obtained by a triangular solve.
+\end{proof}
+
+\section{Hand-computed tax cases}\label{app:tax}
+These cases are unit tests of the tax engine, computed with exact rational arithmetic. Regular
+orders pay $F=\EUR{1}$, which enters acquisition and transmission values.
+\begin{enumerate}
+\item[C1] Buy 10 at 100, sell 10 at 120, no repurchase: gain $1{,}199-1{,}001=198.00$; tax at 19\%
+$=37.62$.
+\item[C2] FIFO: lots of 10 at 100 and 10 at 150; sell 15 at 130. Per-unit transmission value
+$1{,}949/15$; lot A $+298.33$, five units of lot B $-100.83$, net $+197.50$.
+\item[C3] Later repurchase: buy 10 at 100 on 2 January, sell 10 at 80 on 2 June, buy 4 at 82 on 15
+July, sell those 4 at 90 on 2 November. The June loss of $-202.00$ is deferred for 4 units,
+$-80.80$, and $-121.20$ is recognized. The November sale gains $+30.00$ and releases $-80.80$. The
+year total, $-172.00$, equals the economic result $-202+30$.
+\item[C5] Earlier repurchase: an old lot of 10 at 100, 5 bought at 90 one month before a sale of 10
+at 85 that consumes the old lot by FIFO. Loss $-152.00$; 5 units repurchased, so $-76.00$ is deferred
+and attached to the new units and $-76.00$ is recognized.
+\item[C8] Carryforward: results $-1{,}000$, $+600$, $+600$ in three years. Base 0 in year 2 (400
+left), base 200 in year 3, tax $38.00$.
+\item[C9] Scale: $T(60{,}000)=1{,}140+0.21\cdot44{,}000+0.23\cdot10{,}000=12{,}680.00$, matching the
+cumulative column of the BOE.
+\end{enumerate}
+
+\section{Deviations from the pre-registration}\label{app:deviations}
+Each was logged and approved before the evaluation it could affect.
+\begin{description}
+\item[D-001] The savings-plan fee \EUR{0} is primary; \EUR{1} is a sensitivity.
+\item[D-002] Universe changed from single stocks to industry portfolios (R3) after the data
+feasibility gate failed for free single-stock data.
+\item[D-003] The 2025--26 tax law is applied to every simulated year.
+\item[D-004] H1 is two-sided (no sign was registered); quintile instead of decile sorts.
+\item[D-005] An extra one-month purge between training and validation; the test-year model is
+fitted on training only.
+\item[D-006] The half-spread is calibrated from the Xetra Liquidity Measure instead of high--low
+estimators.
+\item[D-007] The policy covariance uses 60 EUR months from origin 2003-12, after a pre-specified
+check of the USD version failed.
+\item[D-008] P4 becomes exploratory; H4 covers P2 and P3 with a Bonferroni split.
+\item[D-009] A two-year horizon is added as a secondary analysis after the coverage study.
+\item[D-010] The first confirmatory launch was aborted with no output and relaunched unchanged after
+two fixes: a relative tolerance for zero residual units in the lot ledger, and a job runner
+that stops at the first exception. No result had been produced or inspected.
+\item[D-011] The fee-zero secondary scenario was rerun after a fix to the size of forced tax sales;
+the superseded rows remain in the log.
+\end{description}
+
+\section{Reproducibility}\label{app:repro}
+The code, configuration, data manifests and the experiment log are in the accompanying repository.
+Every run records its configuration, git commit, package versions, hardware and seeds. Root seeds:
+20261120 (confirmatory), 20261125 (calibration on $\Kblk$), 20261127 (secondary scenarios). LightGBM
+runs on one thread and is deterministic. The data are free sources downloaded once on 2026-11-19 and
+hashed; tests make no network calls. Tables and figures are regenerated by
+\texttt{scripts/reporting/tables.py} and \texttt{scripts/reporting/figures.py} from committed outputs
+only.

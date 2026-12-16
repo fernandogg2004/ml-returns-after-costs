@@ -1,0 +1,77 @@
+\section{Introduction}\label{sec:intro}
+
+Machine-learning forecasts of stock returns have credible out-of-sample predictive power in large
+cross-sections \citep{gkx2020,kps2019}, and a growing literature asks how much of it survives
+trading costs \citep{avramov2023,demiguel2020,jkmp2026}. That literature models costs that are
+proportional to the amount traded or rise with trade size, and an institutional investor for whom
+the burden of costs grows with capital. The retail investor of the European neobroker faces the
+opposite structure. A fixed fee per order (\EUR{1} at Trade Republic, our case study) is a large
+fraction of a small trade and a negligible one of a large trade, so its burden \emph{falls} with
+capital. Fee-free scheduled savings plans make buying cheaper than selling. Monthly contributions
+provide a stream of new money that can be steered towards a target without selling anything. And in
+Spain every sale is taxed at progressive savings-base rates, with lots matched FIFO and losses
+deferred by a two-month wash-sale rule that applies to purchases both before and after the sale.
+
+This paper asks: \emph{when, and by how much, does the predictive value of ML return forecasts
+survive these frictions for such an investor?} The investor starts with between \EUR{50} and
+\EUR{50{,}000}, adds \EUR{100} a month for ten years, and holds 49 industry portfolios that stand in
+for UCITS sector ETFs. We measure value as the difference in after-tax certainty equivalent (CE)
+between an active policy and a passive savings plan, $\Delta(C_0)$, as a function of initial capital.
+
+\paragraph{Design.} Five policies share one ML target portfolio and differ in how they trade towards
+it: a passive market-ETF savings plan (P0); monthly rebalancing to the target (P1); steering only the
+monthly contribution (P2); a no-trade band (P3); and a single-period mixed-integer optimizer with
+fixed costs and cardinality (P4, exploratory). An event-driven simulator executes them with the
+verified fee schedule, measured exchange spreads, exact FIFO tax lots, the two-month rule and
+annual settlement. Inference uses a two-level stationary bootstrap of whole months, in which every
+policy runs on the same paths, and simultaneous sup-$t$ bands over a ten-point capital grid
+\citep{montielolea2019}. Hypotheses, test levels and policy settings were pre-registered; policy
+parameters were calibrated on 2000--2011 ($\Kblk$), the confirmatory tests use 2012--2023
+($\Eblk$), and a 36-month holdout (2023-10 to 2026-09) was run once, after a commit freezing the
+whole procedure.
+
+\paragraph{Findings.}
+\begin{enumerate}
+\item The forecasts carry little detectable information. No single characteristic predicts
+next-month industry returns after a Holm correction, the combined forecasts reach a mean rank
+information coefficient (IC) of about 0.02, which does not survive the pre-registered correction,
+and LightGBM does not beat ridge regression.
+\item The policies that act on the forecasts (P2, P3) cannot be distinguished from the passive plan
+at any initial capital (H4 not rejected). The point estimates favour the passive plan everywhere, by
+7\% of the money paid in at \EUR{50} and 22\% at \EUR{50{,}000}, but the bands are four to five times
+wider than the estimates. This is not evidence of equivalence.
+\item Trading less beats trading naively: the no-trade band P3 has a higher CE than monthly
+rebalancing P1 at every initial capital up to \EUR{10{,}000}, simultaneously at 95\% (H5 rejected).
+The sign is the same in all 22 secondary scenarios.
+\item A transfer-coefficient diagnostic \citep{clarke2002} shows that the friction-aware policies
+transmit almost none of the forecast to the portfolio, and a Shapley decomposition attributes only
+about a fifth of the P3--P1 gap at \EUR{1{,}000} to the \EUR{1} fee; at the point estimate, most of
+it is a frictionless gap that comes from P1's full exposure to the target itself.
+\item The holdout is consistent with all of the above.
+\end{enumerate}
+
+\paragraph{Contributions.} We claim three, stated narrowly. (C1) A clean statement, for an
+absolute per-order fee, of why the value of a signal depends on capital, and of the gap between the
+theorem that free information has non-negative value and the realized value of an estimated,
+restricted policy (\cref{sec:decision}). These are standard-technique results, not new theorems.
+(C2) To our knowledge, the first estimate with simultaneous bands of $\Delta(C_0)$ and its
+break-even set for ML-driven policies under a realistic European neobroker and Spanish tax regime.
+(C3) A layered attribution of where predictive value is lost, from forecast to target to traded
+portfolio to after-tax wealth. The closest applied work we found, \citet{mckenzie2026}, evaluates
+ML tilts for a single US-taxed investor with proportional costs and no contributions, and also finds
+that the forecasting layer adds nothing; fixed-cost portfolio theory \citep{mortonpliska1995,
+korn1998,liu2004,oksendal2002} gives the structure of optimal policies but has no signals, taxes or
+contributions; capital-gains-tax theory \citep{constantinides1983,dammon2001,jensen2011} studies
+US rules with few assets.
+
+\paragraph{What the results do not show.} A non-rejection of H4 does not show that ML signals
+are worthless: the bands are known to be conservative at the ten-year horizon (\cref{sec:eval}), and
+no equivalence margin was registered. Nor do they show that the passive plan wins: no band lies
+below zero. The universe is a proxy, and the 2025--26 Spanish tax law is applied to every simulated
+year. Each such limit is stated where it binds and collected in \cref{sec:discussion}.
+
+\paragraph{Conventions.} Every important statement is labelled as a theorem, proposition or
+lemma (proved under stated assumptions), an approximation (with its validity conditions), a
+modeling assumption, or a hypothesis. Every number comes from a committed, logged run; the
+experiment log counts every configuration tried and feeds the deflated Sharpe ratio. Deviations
+from the pre-registration are listed in \cref{app:deviations}.

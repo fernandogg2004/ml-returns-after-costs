@@ -1,0 +1,430 @@
+# Frictions register (RESEARCH_PLAN §0.3).
+#   Part 1 `broker`: Trade Republic, Spanish branch (approved 2026-11-19).
+#   Part 2 `tax`: Spanish IRPF, savings base (approved 2026-11-19).
+#
+# Rules (CLAUDE.md §1.8): every item has a value, unit, source URL(s) and verified_on date.
+# status ∈ {verified, ambiguous_scenarios, assumption_pending_approval, assumption_approved,
+#           to_be_estimated, unverified}.
+# Ambiguous items are encoded as scenarios; the user confirms every item (§0.3).
+# Evidence quotes are verbatim, short, and in the source language.
+
+meta:
+  register_version: 0.3.0
+  compiled_on: 2026-11-19
+  jurisdiction: ES
+  broker: Trade Republic Bank GmbH, Sucursal en España
+  source_documents:          # hashes allow re-checking the exact versions read
+    client_agreement:
+      url: https://assets.traderepublic.com/assets/files/CA_ES-en-es.pdf
+      version: CA_Version_No._07.06.02-1_ES-en-es (9/2026)
+      last_modified_http: 2026-09-28
+      sha256: fe7dd2a339a2a481fb9bb3f6ff1d6aab59a7de060fbf0c422516be52ccde7fe2
+    execution_policy:
+      url: https://assets.traderepublic.com/assets/files/ES_ExecutionPolicy.pdf
+      version: 07/2026
+      sha256: d51fff257ddfaf92b64c40fd668cfa94ded5869459fd1a76033b2e581121ee19
+    pricing_modal:
+      url: https://traderepublic.com/es-es?openModal=pricing-scheme
+    support_faq:
+      url: https://traderepublic.com/es-es/support   # category "Patrimonio"
+
+broker:
+  # ---------------------------------------------------------------- fees (EUR per order)
+  fee_regular_order:              # F in RESEARCH_PLAN §7.4: every sell and every non-plan buy
+    value: 1.00
+    unit: EUR/order
+    status: verified
+    verified_on: 2026-11-19
+    sources:
+      - url: https://traderepublic.com/es-es?openModal=pricing-scheme
+        evidence: "Comision de orden: sin cargo … Comisión de liquidación de operaciones: 1,00 €"
+      - url: https://traderepublic.com/es-es/support
+        evidence: "comisión de liquidación de operaciones de un euro por operación (excluidos los planes de inversión)"
+    notes: >
+      Legally the order commission is €0 and the €1 is a "settlement fee". Economically both are a fixed
+      cost per order, so F = 1.00. Fractional market orders are ordinary orders and pay it.
+
+  fee_regular_order_direct_price_venue:
+    value: 2.00
+    unit: EUR/order
+    status: verified
+    verified_on: 2026-11-19
+    sources:
+      - url: https://traderepublic.com/es-es?openModal=pricing-scheme
+        evidence: "si se selecciona la bolsa con Precio Directo, tarifa de 2,00 €"
+    notes: Only applies if the customer chooses that venue. Our policies use the default venue, so this enters only the €2 robustness scenario (§9.5).
+
+  fee_plan_execution:             # F_plan in RESEARCH_PLAN §7.1, §7.4
+    status: ambiguous_scenarios
+    verified_on: 2026-11-19
+    scenarios:
+      plan_fee_0: {value: 0.00, unit: EUR/execution, role: PRIMARY}
+      plan_fee_1: {value: 1.00, unit: EUR/execution, role: SENSITIVITY}
+    sources:
+      - url: https://traderepublic.com/es-es?openModal=pricing-scheme
+        evidence: "Ejecución de planes de inversión para acciones, ETF o criptomonedas: sin cargo"
+      - url: https://traderepublic.com/es-es/support
+        evidence: "(excluidos los planes de inversión)"
+      - url: https://assets.traderepublic.com/assets/files/CA_ES-en-es.pdf
+        evidence: "The fees for the Savings Plan are set out in the current pricing scheme and/or the Application."  # App. 6 §III
+      - url: https://support.traderepublic.com/en-gr/778-What-are-the-costs-of-a-savings-plan
+        evidence: "no fees for the execution of savings plans. Only an one euro external settlement cost per single trade when you sell units."
+        caveat: Greek-locale article. On 2026-11-19 it redirects to the help home; quoted from the search-engine index only.
+    notes: >
+      Every official ES source read on 2026-11-19 points to €0 per plan execution. The €1 applies to sells,
+      including sells of units bought through a plan. No contractual price list or transaction-level
+      settlement confirms it, and the Client Agreement defers to the pricing scheme, which can change
+      unilaterally. DECISION (user, 2026-11-19): €0 primary, €1 sensitivity. Both are still run for every
+      policy (RESEARCH_PLAN §1.1); only the headline scenario changes. Logged in docs/deviations.md (D-001).
+
+  fee_regular_order_robustness_grid:   # RESEARCH_PLAN §9.5
+    values: [0.00, 1.00, 2.00]
+    unit: EUR/order
+    status: verified        # the €1 and €2 points are verified above; €0 is a counterfactual
+    verified_on: 2026-11-19
+
+  # ---------------------------------------------------------------- savings-plan mechanics
+  plan_frequencies:
+    value: [weekly, biweekly, monthly, quarterly]
+    status: verified
+    verified_on: 2026-11-19
+    sources:
+      - url: https://assets.traderepublic.com/assets/files/CA_ES-en-es.pdf
+        evidence: "frequency of order execution (e.g. monthly or quarterly)"   # App. 6 §I.1
+      - url: https://assets.traderepublic.com/assets/files/CA_ES-en-es.pdf
+        evidence: "weekly, bi-weekly or monthly Savings Plan"                   # Saveback terms
+    notes: The simulator uses monthly plans only. This is a modeling choice matched to the monthly decision frequency.
+
+  plan_execution_day_of_month:
+    status: ambiguous_scenarios
+    verified_on: 2026-11-19
+    scenarios:
+      day_2:  {value: 2,  role: PRIMARY}
+      day_16: {value: 16, role: SENSITIVITY}
+    sources:
+      - url: https://assets.traderepublic.com/assets/files/CA_ES-en-es.pdf
+        evidence: "if possible on the execution days specified by the Customer"   # App. 6 §II.1
+      - url: https://www.neuebanken.de/trade-republic-sparplan/
+        evidence: "2., 9., 16. oder 23. des Monats"   # third-party, DE locale
+      - url: https://aktienrenterechner.de/ratgeber/trade-republic-sparplan-einrichten
+        evidence: "1., 7., 15. oder 28."              # third-party, conflicting
+    notes: >
+      The contract says the customer chooses the days but does not list which ones are available. Third-party
+      lists conflict, and no ES source was found. Day 2 is in the majority third-party list and is also the
+      contractual Saveback day ("executed monthly on the 2nd"). Days 2 and 16 bracket a start-of-month vs.
+      mid-month timing. The exact set can only be confirmed in the app.
+
+  plan_non_business_day_rule:
+    value: next_business_day_of_venue
+    status: verified
+    verified_on: 2026-11-19
+    sources:
+      - url: https://assets.traderepublic.com/assets/files/CA_ES-en-es.pdf
+        evidence: "executed on the next business day on which the relevant marketplace is open"  # App. 6 §II.2
+
+  plan_insufficient_funds_rule:
+    value: skip_execution_no_partial
+    status: verified
+    verified_on: 2026-11-19
+    sources:
+      - url: https://assets.traderepublic.com/assets/files/CA_ES-en-es.pdf
+        evidence: "partial executions will not be permitted"   # App. 6 §II.3
+    notes: >
+      Simulator: if cash at the plan execution timestamp is below the instalment, that instalment is skipped,
+      not scaled down. Plans terminate after nine months without execution, and TR may cancel after five
+      consecutive failures. Our policies must never trigger either, and the simulator asserts this.
+
+  plan_execution_price:
+    value: aggregated_average_price_on_execution_day
+    status: verified
+    verified_on: 2026-11-19
+    sources:
+      - url: https://assets.traderepublic.com/assets/files/CA_ES-en-es.pdf
+        evidence: "Trade Republic will determine an average price for all Customers"  # App. 6 §II.4
+    notes: The intraday execution time is not published. The proxy price is a modeling assumption; see execution_price_proxy.
+
+  plan_amount_rounding:
+    value: 4_decimal_places_round_down_possible
+    status: verified
+    verified_on: 2026-11-19
+    sources:
+      - url: https://assets.traderepublic.com/assets/files/CA_ES-en-es.pdf
+        evidence: "rounding techniques … up to a fourth decimal place"   # App. 6 §II.5
+
+  plan_min_instalment:
+    value: 1.00
+    unit: EUR
+    status: unverified
+    sources:
+      - url: https://www.neuebanken.de/trade-republic-sparplan/
+        evidence: "ab 1 EUR"   # third-party
+    notes: Not stated in the Client Agreement. It does not bind at our contribution levels (≥ €50/month), so it is immaterial unless the grid goes below that.
+
+  plan_eligibility:
+    status: unverified
+    notes: >
+      Eligibility is decided by TR at its discretion and can change ("reserves the right to modify the
+      selection", App. 6 §IV.3). The current list is only in the app, and there is no public history.
+      Historical eligibility therefore CANNOT be reconstructed. Handled as an assumption in the data audit (0.5).
+
+  # ---------------------------------------------------------------- fractional trading
+  fractional_min_order:
+    value: 1.00
+    unit: EUR
+    status: verified
+    verified_on: 2026-11-19
+    sources:
+      - url: https://traderepublic.com/es-es/support
+        evidence: "comprar o vender valores a partir de 1,00 €"
+  fractional_order_types:
+    value: [market]
+    status: verified
+    verified_on: 2026-11-19
+    sources:
+      - url: https://traderepublic.com/es-es/support
+        evidence: "Para la negociación fraccionada, actualmente solo están disponibles las órdenes de mercado."
+
+  # ---------------------------------------------------------------- ETF running costs (TER)
+  etf_ter:                        # annual, deducted daily in the price index (simulator.md §1)
+    status: verified
+    verified_on: 2026-11-20
+    p0_market_etf:
+      value: 0.0007
+      unit: fraction per year
+      instrument: iShares Core S&P 500 UCITS ETF (CSPX), accumulating, Ireland
+      sources:
+        - url: https://www.blackrock.com/uk/intermediaries/products/253743/ishares-core-s-p-500-ucits-etf
+          evidence: "Total Expense Ratio 0.07% Use of Income Accumulating Domicile Ireland"
+    industry_etf:
+      value: 0.0015
+      unit: fraction per year
+      instrument: iShares S&P 500 sector UCITS ETFs (proxy for the hypothetical industry ETFs)
+      sources:
+        - url: https://www.blackrock.com/uk/intermediaries/products/280510/
+          evidence: "Total Expense Ratio 0.15%"   # Information Technology (IUIT), accumulating
+        - url: https://www.blackrock.com/uk/intermediaries/products/280507/
+          evidence: "Total Expense Ratio 0.15%"   # Health Care (IUHC), accumulating
+        - url: https://www.blackrock.com/uk/intermediaries/products/280503/
+          evidence: "Total Expense Ratio 0.15%"   # Energy (IUES), accumulating
+        - url: https://www.blackrock.com/uk/intermediaries/products/287115/
+          evidence: "Total Expense Ratio 0.15%"   # Utilities (IUUS), accumulating
+      notes: >
+        Modeling assumption: every one of the 49 hypothetical industry ETFs has the 0.15% TER of
+        the real S&P 500 sector UCITS ETFs (4 of 4 checked show 0.15%). The 49 French industries
+        are finer than the 11 GICS sectors, so no real counterpart exists for most of them
+        (preregistration §1.1).
+
+  # ---------------------------------------------------------------- implicit costs
+  spread:
+    status: estimated           # docs/math/spreads.md (approved 2026-11-20), deviation D-006
+    verified_on: 2026-11-20
+    unit: one-way half-spread, fraction of the mid price (Costs.half_spread; a buy pays P(1+s))
+    primary_scenario: S1
+    # Copied from experiments/spread/estimate.yaml (run c776d48, snapshot f27d89b8);
+    # tests/frictions/test_spread.py checks that the two files agree.
+    scenarios:
+      S0: {P0: 0.0, IND: 0.0}                                          # lower bound
+      S1: {P0: 0.000186206818181818, IND: 0.0010254390760869574}      # XLM/2, daily average (primary)
+      S2: {P0: 0.000372413636363636, IND: 0.002050878152173915}       # 2 x S1, venue stress (M1)
+      S3: {P0: 0.00020929190000000002, IND: 0.0004956740817045455}    # 17:00-17:30 iXLM/2, close timing (M2)
+    sources:
+      - url: https://www.cashmarket.deutsche-boerse.com/cash-en/Data-Tech/statistics/etf-etp-statistics
+        evidence: "Xetra Liquidity Measure (XLM) measures average implicit transaction costs (bid-ask spread and market impact) in basis points for a given order size (€ 100,000 roundtrip)."
+      - url: https://assets.traderepublic.com/assets/files/ES_ExecutionPolicy.pdf
+        evidence: "Currency conversion is taken into account as an essential component of the price determination."
+    notes: >
+      TR publishes no spread figures; its prices are TR or trading-partner quotes derived from reference
+      markets. s is calibrated from Deutsche Börse's measured Xetra XLM (EUR 100k round trip) of iShares Core
+      S&P 500 (P0) and the 10 iShares S&P 500 sector UCITS ETFs (IND), monthly files 2020-10..2023-09
+      (pre-holdout; 33 usable months each). By Proposition 1 (spreads.md §3) XLM/2 is an upper bound on the
+      small-order Xetra half-spread. Equality of TR and Xetra spreads is a modeling assumption (M1). Files and
+      hashes: config/spread_snapshot.yaml.
+  fx_conversion:
+    status: not_needed          # user-approved 2026-11-20 (docs/math/simulator.md §8(iii))
+    value: 0.0
+    notes: >
+      FX is embedded in TR's EUR quotes, so its cost is part of the half-spread s. Under design R3 the
+      instruments are accumulating ETFs, so there are no foreign-currency dividends to convert. No separate
+      FX markup is applied.
+  execution_price_proxy:
+    status: assumption_approved   # modeling assumption, user-approved 2026-11-19
+    value:
+      primary: close_on_execution_date_plus_half_spread_and_fee
+      robustness: [open_on_execution_date, vwap_on_execution_date]
+    notes: >
+      Neither plan nor order execution times are published. This is a modeling assumption, not a fact.
+      (event chronology §7.1)
+
+  # ---------------------------------------------------------------- items handed to the tax register (part 2)
+  handoff_to_tax_register:
+    - item: Withholding at source by the Spanish branch
+      evidence: "Calculamos, retenemos y pagamos tus impuestos sobre ganancias, dividendos e intereses"
+      source: https://traderepublic.com/es-es/support
+      verified_on: 2026-11-19
+      why_it_matters: >
+        Changes the cash-timing convention in §7.1(7). Tax is withheld during the year (at least on dividends,
+        possibly on some gains), not paid only at year-end. Which gains are subject to withholding (e.g., listed
+        shares vs. ETFs vs. funds) must be checked against IRPF rules in part 2.
+
+# ==================================================================================================
+# PART 2: Spanish IRPF (savings base). Law texts read on BOE consolidated versions "última
+# actualización publicada el 18/11/2026"; AEAT manual IRPF 2025 page updated 17/03/2026.
+# ==================================================================================================
+tax:
+  sources:
+    lirpf: https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764        # Ley 35/2006
+    rirpf: https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820         # RD 439/2007
+    aeat_two_month: https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c11-ganancias-perdidas-patrimoniales/ganancias-perdidas-patrimoniales-que-no-bi/perdidas-patrimoniales-que-no-se-tales.html
+
+  applicable_law_for_simulated_years:
+    status: assumption_approved   # user, 2026-11-19
+    proposal: current_law_2025_onwards_for_all_simulated_years
+    notes: >
+      MATERIAL. The plan says "verify the rates for each simulated tax year". With block-bootstrap
+      and Monte Carlo paths, simulated years are synthetic, and the question concerns an investor
+      deciding today. Proposal: apply the law in force for 2025 and 2026 (verified below) to every
+      simulated year. A historical-law backtest (1999–2024 had several regimes) would need each year's
+      BOE version verified separately; it is offered only as an optional sensitivity check, and no
+      historical rates are entered from memory.
+
+  savings_base_scale:            # combined state (art. 66.1) + regional (art. 76) scales, residents
+    status: verified
+    verified_on: 2026-11-19
+    in_force_from: 2025-01-01    # Ley 7/2024, disp. final 7.1 and 7.2
+    unit: EUR (base), fraction (rate)
+    brackets:                    # [lower bound, upper bound or null, combined marginal rate]
+      - [0,      6000,   0.19]   # 9.5 state + 9.5 regional
+      - [6000,   50000,  0.21]   # 10.5 + 10.5
+      - [50000,  200000, 0.23]   # 11.5 + 11.5
+      - [200000, 300000, 0.27]   # 13.5 + 13.5
+      - [300000, null,   0.30]   # 15 + 15
+    boe_cuota_at_bracket_start_each_half: [0, 570, 5190, 22440, 35940]   # cross-check column from art. 66.1 / 76
+    sources:
+      - url: https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764
+        evidence: "300.000,00\t35.940\tEn adelante\t15"   # art. 66.1 and art. 76 (each half)
+    notes: >
+      The regional half (art. 76) is identical across autonomous communities for the savings base.
+      Foral regimes (País Vasco, Navarra) are out of scope.
+
+  personal_minimum_absorption:
+    status: assumption_approved   # user, 2026-11-19
+    notes: >
+      The savings scale applies to the savings base that exceeds the part of the personal and family
+      minimum not used against the general base (arts. 66.1, 76). Assumption: the investor has labour
+      income whose general base absorbs the whole minimum, so the savings scale applies from €0.
+      Assumption: the savings base contains only portfolio income. Interest on TR's uninvested cash is
+      also savings income and is ignored (or modelled) as a stated choice.
+
+  lot_identification:
+    value: FIFO_per_homogeneous_security
+    status: verified
+    verified_on: 2026-11-19
+    sources:
+      - url: https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764
+        evidence: "cuando existan valores homogéneos se considerará que los transmitidos por el contribuyente son aquéllos que adquirió en primer lugar"   # art. 37.2
+    notes: >
+      Homogeneous = "de la misma entidad y clase" (AEAT). For ETFs this means the same fund and share
+      class (ISIN). Two ETFs from different issuers tracking the same index are not homogeneous. That is
+      an interpretation of the AEAT wording, to be cited carefully in the paper.
+
+  two_month_rule:
+    status: verified
+    verified_on: 2026-11-19
+    window_months: 2                 # before AND after the sale, for listed securities (art. 33.5.f)
+    sources:
+      - url: https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764
+        evidence: "cuando el contribuyente hubiera adquirido valores homogéneos dentro de los dos meses anteriores o posteriores a dichas transmisiones"
+      - url: https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764
+        evidence: "las pérdidas patrimoniales se integrarán a medida que se transmitan los valores o participaciones que permanezcan en el patrimonio del contribuyente"
+      - url: https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c11-ganancias-perdidas-patrimoniales/ganancias-perdidas-patrimoniales-que-no-bi/perdidas-patrimoniales-que-no-se-tales.html
+        evidence: "se entiende como recompra un número igual al de los valores que permanecen tras la transmisión"
+    aeat_procedure:                  # paraphrased from the AEAT IRPF 2025 manual; formalised in docs/math/tax_scope.md
+      - No homogeneous securities remain after the sale → the loss is integrated in full.
+      - Purchases in the 2 months BEFORE the sale count as a repurchase for min(units remaining after sale, units bought in the prior 2 months).
+      - "Exception: no limitation if the only purchase in the prior 2 months was a single operation and no homogeneous securities were held at the start of that period."
+      - Purchases in the 2 months AFTER the sale can also create a repurchase.
+      - A deferred loss is released as the repurchased units are later transmitted "de forma definitiva", i.e., with no homogeneous purchase within 2 months before or after that later sale.
+    open_interpretations:
+      - Exactly how prior-window and posterior-window repurchases combine for one sale, and the cap at units sold at a loss. Both readings will be implemented as scenarios and checked against the AEAT caso práctico in docs/math/tax_scope.md.
+    design_implication: >
+      A monthly savings plan in the same ETF buys inside every two-month window. A loss-making sale of
+      that ETF is therefore (partly) deferred unless the plan is paused for two months. This interaction
+      between plan, rule and policy matters for P2–P4.
+
+  offsetting_and_carryforward:
+    status: verified
+    verified_on: 2026-11-19
+    cross_offset_cap: 0.25          # share of the other component's positive balance, same year
+    carryforward_years: 4
+    sources:
+      - url: https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764
+        evidence: "con el límite del 25 por ciento de dicho saldo positivo"        # art. 49.1
+      - url: https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764
+        evidence: "se compensará en los cuatro años siguientes en el mismo orden"  # art. 49.1
+      - url: https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764
+        evidence: "deberán efectuarse en la cuantía máxima que permita cada uno de los ejercicios siguientes"  # art. 49.2
+    notes: >
+      Two components of the savings base: (a) capital-mobiliario income (dividends, interest) and
+      (b) capital gains and losses. Each nets within itself. A negative balance offsets the other
+      component's positive balance up to 25% of it. Any remainder carries forward 4 years and must be
+      used at the maximum amount each year (no optional deferral).
+
+  withholding:
+    dividends:
+      rate: 0.19
+      status: verified
+      verified_on: 2026-11-19
+      sources:
+        - url: https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764
+          evidence: "El porcentaje de retención e ingreso a cuenta sobre los rendimientos del capital mobiliario será del 19 por ciento."   # art. 101.4
+    gains_on_listed_foreign_ucits_etfs:
+      rate: 0.0
+      status: verified
+      verified_on: 2026-11-19
+      sources:
+        - url: https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820
+          evidence: "Instituciones de inversión colectiva constituidas en el extranjero análogas … ya coticen en un mercado regulado o en un sistema multilateral de negociación"   # RIRPF art. 75.3.j.2º
+      notes: >
+        No withholding on gains from transferring listed ETFs, so gains tax is settled only in the
+        annual return. TR's FAQ line "retenemos … impuestos sobre ganancias" therefore applies to other
+        instruments, such as non-listed funds (art. 101.6 at 19%). Stocks: no withholding on gains.
+
+  tax_payment_timing:
+    status: assumption_approved   # user, 2026-11-19
+    proposal: liability_for_year_y_settled_on_June_30_of_y_plus_1
+    notes: >
+      The annual return (Renta campaign) is due around end of June of the following year. Exact dates
+      vary each year; verify against AEAT at implementation. Withholding on dividends reduces cash at
+      payment and is credited in the return. MATERIAL for the event chronology §7.1(7).
+
+  dividends_and_share_class:
+    status: assumption_approved   # user, 2026-11-19
+    proposal: accumulating_ucits_etfs_for_primary_design_R3
+    notes: >
+      With accumulating ETFs, dividends are reinvested inside the fund. There is no dividend income at
+      investor level, foreign withholding happens at fund level (not creditable), and art. 80
+      double-taxation relief is not needed. Distributing classes would bring in 19% Spanish withholding
+      plus foreign withholding and the art. 80 credit. Kept for the R1 single-stock check only.
+
+  double_taxation_deduction:       # art. 80, needed only for R1 / distributing classes
+    status: verified
+    verified_on: 2026-11-19
+    rule: min(foreign_tax_paid, effective_average_savings_rate × foreign_base)
+    sources:
+      - url: https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764
+        evidence: "se deducirá la menor de las cantidades siguientes"   # art. 80.1
+    notes: Treaty withholding rates by source country (e.g., US) are not yet verified. They are needed only for R1.
+
+  open_regulatory_item:
+    cuenta_ahorro_inversion_financia_europa:
+      status: unverified
+      verified_on: 2026-11-19
+      notes: >
+        RIRPF art. 75.3 (BOE text updated 18/11/2026) refers to a "Cuenta de Ahorro e Inversión Financia
+        Europa", a tax-deferral account for EEA equities and European-investing funds. Press reports say
+        Congress rejected RDL 26/2026, which created it, but another decree (RDL 29/2026) may contain its
+        tax regime. Its legal status is UNSETTLED. US-industry ETFs (design R3) would likely not be
+        eligible. Out of scope unless confirmed in force; flagged to the user as a possible scenario.
+      sources:
+        - url: https://www.finect.com/usuario/eduardogarcia/articulos/la-cuenta-financia-europa-tendra-que-esperar-el-congreso-tumba-el-decreto-que-la-creaba
+        - url: https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820

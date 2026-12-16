@@ -1,0 +1,14 @@
+provenance:
+  git_hash: a2376cf004d27babd3ea3bc87587084b4eb473f0
+  config_hash: 92a196deee5e2a97
+  data_snapshot_hash: b0be024980830195
+window: 2004-01..2011-12
+gamma: 5.0
+model: M5
+threshold_median_l1: 0.25
+median_l1: 0.421715354191173
+p90_l1: 0.6726384862391099
+turnover_usd: 0.5361372580550846
+turnover_eur: 0.5240739928036579
+months: 96
+keep_option_a: false

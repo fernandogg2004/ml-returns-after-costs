@@ -1,0 +1,97 @@
+provenance:
+  git_hash: 719249bf7a01c927268bbefea1af8818314fb936
+  config_hash: 082b819799796d52
+  data_snapshot_hash: b0be024980830195
+spec: "docs/math/data_snooping.md \xA72"
+s: 16
+gamma: 5.0
+c0: 1000.0
+families:
+  P3:
+    n: 6
+    t: 143
+    pbo: 0.09572649572649573
+    slope: -1.000069631525631
+    p_oos_loss: 0.48453768453768453
+    n_splits: 12870
+    lambda_quartiles:
+    - 1.7917594692280545
+    - 1.7917594692280545
+    - 1.7917594692280545
+    g_full:
+    - -0.0029123446020114076
+    - -0.002764124752201418
+    - -0.002612823811008964
+    - -0.001956742396966231
+    - 0.0009426008855765063
+    - -0.0010161668653359177
+    configs:
+    - delta: 0.005
+    - delta: 0.01
+    - delta: 0.02
+    - delta: 0.05
+    - delta: 0.1
+    - delta: 0.25
+    violations: 0
+  P4:
+    n: 12
+    t: 143
+    pbo: 0.7774669774669775
+    slope: -1.0222917867240682
+    p_oos_loss: 0.5844599844599845
+    n_splits: 12870
+    lambda_quartiles:
+    - -1.7047480922384253
+    - -0.8109302162163287
+    - -0.15415067982725822
+    g_full:
+    - 0.00047636424926476243
+    - 0.0005256487533560877
+    - -0.0020483752041209734
+    - 0.0008519113623076313
+    - -4.03764535341581e-05
+    - 0.000875190334102393
+    - 0.0010222941047550059
+    - -0.0018509143611930784
+    - 0.0017596968310706427
+    - -0.0005134354723091792
+    - 0.00023504710755979218
+    - -0.002036759225212998
+    configs:
+    - K: 5
+      p_min: 0.0
+      no_rebuy: false
+    - K: 5
+      p_min: 0.0
+      no_rebuy: true
+    - K: 5
+      p_min: 100.0
+      no_rebuy: false
+    - K: 5
+      p_min: 100.0
+      no_rebuy: true
+    - K: 10
+      p_min: 0.0
+      no_rebuy: false
+    - K: 10
+      p_min: 0.0
+      no_rebuy: true
+    - K: 10
+      p_min: 100.0
+      no_rebuy: false
+    - K: 10
+      p_min: 100.0
+      no_rebuy: true
+    - K: 49
+      p_min: 0.0
+      no_rebuy: false
+    - K: 49
+      p_min: 0.0
+      no_rebuy: true
+    - K: 49
+      p_min: 100.0
+      no_rebuy: false
+    - K: 49
+      p_min: 100.0
+      no_rebuy: true
+    violations: 0

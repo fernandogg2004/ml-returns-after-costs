@@ -1,0 +1,75 @@
+\section{The investor and the frictions}\label{sec:setting}
+
+\subsection{The investor}
+A Spanish tax resident invests through a European neobroker, with Trade Republic as the case
+study. She starts with initial capital $C_0$ on the grid
+\[
+\mathcal C=\{50,100,250,500,1{,}000,2{,}500,5{,}000,10{,}000,25{,}000,50{,}000\}\ \text{(EUR)},
+\]
+contributes $a=\EUR{100}$ on the first calendar day of every month, and liquidates everything after
+$H=120$ months. Preferences over after-tax liquidated terminal wealth $W_T$ are CRRA,
+$U_\gamma(W)=W^{1-\gamma}/(1-\gamma)$, with $\gamma=5$ in the primary configuration and
+$\gamma\in\{2,10\}$ as sensitivities. Interest on uninvested cash is ignored.
+
+\subsection{Broker costs}
+Every fact below is recorded in \texttt{config/frictions.yaml} with its source and verification
+date; none is hard-coded.
+\begin{itemize}
+\item \textbf{Regular orders} pay a fixed fee $F=\EUR{1}$ per order, with a minimum order of
+\EUR{1}. Sensitivities: $F\in\{0,2\}$.
+\item \textbf{Savings plans} execute fractional instalments on a fixed plan day (the first trading
+day on or after day 2; day 16 as a sensitivity), with fee $F_{plan}=\EUR{0}$ in the primary
+scenario and \EUR{1} as a sensitivity (deviation D-001). Instalments are all-or-nothing per month and
+units are floored to four decimals.
+\item \textbf{Spreads.} The half-spread $s$ is calibrated from Deutsche B\"orse's Xetra Liquidity
+Measure for a \EUR{100{,}000} round trip (D-006): 1.86\,bp for the market ETF of P0 and 10.25\,bp
+for the industry ETFs (scenario S1); S0 (zero), S2 (twice S1) and S3 (closing-auction window) are
+sensitivities. A buy of $e$ euros receives $e/(1+s)$ of mid value; a sale of $u$ units at mid $P$
+yields $(1-s)Pu$.
+\item \textbf{Running costs.} Total expense ratios of 0.07\% (market ETF) and 0.15\% (industry
+ETFs) a year are deducted daily.
+\end{itemize}
+
+\subsection{Spanish taxation of gains}
+Gains on listed securities belong to the savings base of the IRPF \citep{lirpf2006}. We apply the
+law in force for 2025--26 to every simulated tax year (D-003), with the combined state and regional
+scale
+\[
+T(B)=\text{19\% up to \EUR{6{,}000}},\ 21\%\ \text{to \EUR{50{,}000}},\ 23\%\ \text{to
+\EUR{200{,}000}},\ 27\%\ \text{to \EUR{300{,}000}},\ 30\%\ \text{above}.
+\]
+\begin{itemize}
+\item \textbf{FIFO.} Sales consume the oldest lots first (art.\ 37.2). Buy and sell fees enter the
+acquisition and transmission values.
+\item \textbf{The two-month rule} (art.\ 33.5.f). A loss on a sale is deferred if homogeneous
+securities are bought in the two months before \emph{or} after the sale, in proportion to the units
+repurchased and still held; the deferred loss is released when those units are sold. Unlike the US
+wash-sale rule, the window is two months and runs in both directions.
+\item \textbf{Netting and carryforward} (art.\ 49). Losses offset gains within the year; a remaining
+net loss carries forward four years.
+\item \textbf{Settlement.} The tax of year $y$ is computed exactly from the full trade log, after
+the two-month windows of November--December have closed, and paid on 30 June of $y+1$. If cash is
+insufficient the simulator sells (a \emph{forced sale}), with fees and its own tax consequences.
+At $T$ everything is sold and the final tax is paid immediately.
+\end{itemize}
+
+\begin{assumption}[Scope of the tax model]\label{ass:tax}
+Accumulating ETFs pay no distributions; there are no corporate actions other than splits; the
+personal minimum is absorbed by the general base; wealth and solidarity taxes are irrelevant at
+these capital levels.
+\end{assumption}
+
+\subsection{Event chronology}
+For path month $k$, events occur in this order (the information set of each decision is fixed by
+it):
+\begin{enumerate}
+\item \textbf{Decision} at the close of the last trading day of month $k-1$. The policy sees the
+account state (cash, lots, trade log and the \emph{provisional} tax state), decision-time prices,
+and the forecast and covariance formed at that origin. It sees no return of month $k$.
+\item \textbf{Contribution} $a$ credited on calendar day 1.
+\item \textbf{Regular orders} at the close of the first trading day: sells first, then buys, sized
+with decision-time prices, so execution error is part of the model.
+\item \textbf{Plan instalments} at the close of the plan day.
+\item \textbf{Annual tax settlement} on 30 June; \textbf{terminal liquidation} after month $H-1$.
+\end{enumerate}
+Initial capital is credited in month 0 and invested by the same mechanics for every policy.

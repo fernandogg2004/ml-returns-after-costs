@@ -1,0 +1,48 @@
+\section{Discussion}\label{sec:discussion}
+
+\paragraph{What the investor can take from this.} For a small Spanish investor on a fixed-fee
+neobroker, the actionable result is about trading, not forecasting. Rebalancing every month to a
+model portfolio loses after-tax certainty equivalent relative to a no-trade band, by a margin the
+data can detect at every initial capital up to \EUR{10{,}000}. Whether a model portfolio, however
+implemented, beats a plain market savings plan cannot be determined from twelve years of data at
+this level of forecast quality, and the point estimates lean the other way.
+
+\paragraph{Where the predictive value goes.} The layered design locates the loss. The forecasts
+are weak to begin with (Layer A). The long-only, fully invested mean--variance target transmits only
+about 30\% of the forecast to its active risk. The friction-aware policies transmit almost none,
+because they steer only new money and otherwise hold what they bought. And what separates
+rebalancing from the band is mostly not the \EUR{1} fee but full exposure to a target that did not
+pay on $\Eblk$. A stronger signal would have to survive all three stages. The
+\citet{clarke2002} decomposition suggests where effort would pay: a target that puts more of its
+active risk on the forecast, and an implementation that moves the existing book, not just the
+contributions, when the forecast is strong enough to justify the fee.
+
+\paragraph{Relation to the literature.} \citet{demiguel2020} and \citet{jkmp2026} show that
+proportional or price-impact costs shrink the useful set of characteristics for institutions.
+\citet{mckenzie2026} finds that the forecasting layer adds nothing for one US-taxed investor with
+proportional costs. Our setting has the opposite cost structure, an absolute fee whose burden falls
+with capital, together with contributions and a bidirectional wash-sale rule, and reaches a
+compatible conclusion by a different route. It also connects with the evidence that retail
+investors who trade more earn less \citep{barberodean2000,kalda2021}: here the mechanism can be
+decomposed, and the fee turns out to be a minor part of it.
+
+\paragraph{Limitations.}
+\begin{itemize}
+\item \textbf{Universe.} Industry portfolios stand in for sector ETFs that exist mostly from 2015 and
+for about eleven sectors (\cref{ass:etf}). Real ETFs add tracking error, different sector
+definitions and fewer choices.
+\item \textbf{Tax law.} The 2025--26 law is applied to every simulated year (D-003), and three
+readings of the two-month rule that the AEAT texts leave open are resolved by assumption, with the
+alternatives run as sensitivities, together with switching the rule off; these move the P3$-$P1
+estimate by at most \EUR{170}.
+\item \textbf{Horizon and history.} Ten-year paths drawn from a twelve-year history reuse months;
+the band is conservative and the point estimate biased upward in a synthetic check. The two-year
+secondary horizon has a validated band and tells the same story.
+\item \textbf{Policies.} P1--P4 are restricted rules, not optimal policies (\cref{ass:classes}). A
+better rule, for example a band around a cost-amortized target, might extract more.
+\item \textbf{Costs and behaviour.} Fees and spreads are verified for one broker at one date; the
+investor is assumed to follow the rule exactly, with no behavioural deviations.
+\end{itemize}
+
+\paragraph{Future work.} Deep volatility models (the unrun H3), an explicitly dynamic policy that
+values tax deferral and carryforwards, real ETF data from 2015, and other European tax regimes.

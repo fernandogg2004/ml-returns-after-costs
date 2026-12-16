@@ -1,0 +1,134 @@
+provenance:
+  git_hash: 9c580c19a2c44bbfccc1af6174405f45ad0e8a3b
+  config_hash: eeebc5baa05ddc59
+  data_snapshot_hash: b0be024980830195
+seed: 20261216
+draws: 400
+rms_forecast_norm: 0.02156946255549003
+v3_pass: true
+table:
+  nu=0:
+    kappa=0:
+      utility_bp: 12.867985531427847
+      minus_kappa0_bp: 0.0
+      se_bp: 0.0
+    kappa=0.25:
+      utility_bp: 8.628052405630394
+      minus_kappa0_bp: -4.239933125797453
+      se_bp: 0.10410513633572875
+    kappa=0.5:
+      utility_bp: 1.0125810055284143
+      minus_kappa0_bp: -11.855404525899432
+      se_bp: 0.2378527467142762
+    kappa=1:
+      utility_bp: -16.91904734113379
+      minus_kappa0_bp: -29.78703287256164
+      se_bp: 0.4651009442147383
+    kappa=2:
+      utility_bp: -49.58008628980331
+      minus_kappa0_bp: -62.44807182123116
+      se_bp: 0.6182578248070942
+    equal weight:
+      utility_bp: -50.13265009132598
+      minus_kappa0_bp: -63.00063562275382
+      se_bp: 0.6336497759715567
+  nu=0.5:
+    kappa=0:
+      utility_bp: -0.013797480619939436
+      minus_kappa0_bp: 0.0
+      se_bp: 0.0
+    kappa=0.25:
+      utility_bp: -2.2349208947462613
+      minus_kappa0_bp: -2.221123414126322
+      se_bp: 0.19319087548497033
+    kappa=0.5:
+      utility_bp: -7.924566287472135
+      minus_kappa0_bp: -7.9107688068521975
+      se_bp: 0.29843389398222825
+    kappa=1:
+      utility_bp: -22.007072795755832
+      minus_kappa0_bp: -21.99327531513589
+      se_bp: 0.47539406240713006
+    kappa=2:
+      utility_bp: -49.95679914531818
+      minus_kappa0_bp: -49.94300166469825
+      se_bp: 0.6400549554514764
+    equal weight:
+      utility_bp: -50.87515102688848
+      minus_kappa0_bp: -50.86135354626854
+      se_bp: 0.6555721251834271
+  nu=0.8:
+    kappa=0:
+      utility_bp: -20.176585522140986
+      minus_kappa0_bp: 0.0
+      se_bp: 0.0
+    kappa=0.25:
+      utility_bp: -18.83595079165576
+      minus_kappa0_bp: 1.3406347304852275
+      se_bp: 0.22122689416450064
+    kappa=0.5:
+      utility_bp: -21.31505102687205
+      minus_kappa0_bp: -1.1384655047310646
+      se_bp: 0.309217098135836
+    kappa=1:
+      utility_bp: -29.738224320736027
+      minus_kappa0_bp: -9.561638798595036
+      se_bp: 0.39507917723065666
+    kappa=2:
+      utility_bp: -50.4029577262037
+      minus_kappa0_bp: -30.226372204062717
+      se_bp: 0.589532448850718
+    equal weight:
+      utility_bp: -50.96985344476174
+      minus_kappa0_bp: -30.793267922620753
+      se_bp: 0.6143862381274575
+  nu=0.9:
+    kappa=0:
+      utility_bp: -28.122304709412475
+      minus_kappa0_bp: 0.0
+      se_bp: 0.0
+    kappa=0.25:
+      utility_bp: -25.46650245592452
+      minus_kappa0_bp: 2.6558022534879546
+      se_bp: 0.21022214989680782
+    kappa=0.5:
+      utility_bp: -26.625637379036696
+      minus_kappa0_bp: 1.4966673303757767
+      se_bp: 0.2877781615427516
+    kappa=1:
+      utility_bp: -32.60601096425072
+      minus_kappa0_bp: -4.483706254838248
+      se_bp: 0.34106993211985215
+    kappa=2:
+      utility_bp: -49.554775039115576
+      minus_kappa0_bp: -21.43247032970311
+      se_bp: 0.538513209236737
+    equal weight:
+      utility_bp: -49.966934752460695
+      minus_kappa0_bp: -21.844630043048227
+      se_bp: 0.5620573313508446
+  nu=1:
+    kappa=0:
+      utility_bp: -37.26349312931679
+      minus_kappa0_bp: 0.0
+      se_bp: 0.0
+    kappa=0.25:
+      utility_bp: -33.453014923206126
+      minus_kappa0_bp: 3.8104782061106595
+      se_bp: 0.17328969667983726
+    kappa=0.5:
+      utility_bp: -33.1333500728225
+      minus_kappa0_bp: 4.13014305649429
+      se_bp: 0.23014816765851184
+    kappa=1:
+      utility_bp: -36.22267162738994
+      minus_kappa0_bp: 1.040821501926844
+      se_bp: 0.26855120128876064
+    kappa=2:
+      utility_bp: -49.85781720400409
+      minus_kappa0_bp: -12.594324074687304
+      se_bp: 0.4802323790599802
+    equal weight:
+      utility_bp: -50.377897125445145
+      minus_kappa0_bp: -13.114403996128353
+      se_bp: 0.5134052423958286

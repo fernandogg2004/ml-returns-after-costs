@@ -1,0 +1,94 @@
+dispersion_bp:
+  NN_star: 28.5
+  CA_star: 17.3
+  M2_ols3: 28.4
+  M3_ridge: 12.9
+  M5_lgbm: 28.6
+rank_correlation:
+  NN_star:
+    NN_star: 1.0
+    CA_star: 0.68
+    M2_ols3: 0.61
+    M3_ridge: 0.62
+    M5_lgbm: 0.59
+  CA_star:
+    NN_star: 0.68
+    CA_star: 1.0
+    M2_ols3: 0.84
+    M3_ridge: 0.83
+    M5_lgbm: 0.66
+  M2_ols3:
+    NN_star: 0.61
+    CA_star: 0.84
+    M2_ols3: 1.0
+    M3_ridge: 0.73
+    M5_lgbm: 0.62
+  M3_ridge:
+    NN_star: 0.62
+    CA_star: 0.83
+    M2_ols3: 0.73
+    M3_ridge: 1.0
+    M5_lgbm: 0.69
+  M5_lgbm:
+    NN_star: 0.59
+    CA_star: 0.66
+    M2_ols3: 0.62
+    M3_ridge: 0.69
+    M5_lgbm: 1.0
+NN_star:
+  gain_over_ridge_points: 0.07190151220882546
+  share_of_months_better: 0.49295774647887325
+  gain_without_top3_points: 0.0022994533653379165
+  top3_months:
+  - 2001-01
+  - 2015-06
+  - 2016-03
+  seed_sd_bp: 23.52957153063329
+  years_validation_not_below_zero_forecast: []
+  chosen:
+    depth:
+      '1': 2
+      '3': 7
+      '2': 4
+      '4': 4
+      '5': 7
+    k:
+      '0': 24
+    kappa:
+      '0.01': 13
+      1e-05: 1
+      '0.0001': 6
+      '0.001': 4
+CA_star:
+  gain_over_ridge_points: 0.18349417175388735
+  share_of_months_better: 0.5246478873239436
+  gain_without_top3_points: 0.16074111236131267
+  top3_months:
+  - 2008-05
+  - 2000-10
+  - 2020-02
+  seed_sd_bp: 4.422381809421382
+  years_validation_not_below_zero_forecast:
+  - '2005'
+  - '2011'
+  - '2013'
+  - '2014'
+  chosen:
+    depth:
+      '0': 5
+      '2': 9
+      '3': 9
+      '1': 1
+    k:
+      '3': 10
+      '5': 10
+      '1': 4
+    kappa:
+      1e-05: 5
+      '0.001': 3
+      '0.01': 8
+      '0.0001': 8
+M4_enet:
+  constant_months: 84
+  stability_non_constant: 0.6524495002082467
+  pairs: 196

@@ -1,0 +1,9 @@
+provenance:
+  git_hash: f8948f112716599e3941f88e8860ca0146030b49
+  config_hash: 5de19d3660a809c5
+  data_snapshot_hash: b0be024980830195
+origins: 2000-01..2023-08
+qps: 2272
+max_fw_gap: 3.122502256758253e-17
+origins_usd: 47
+origins_eur: 237

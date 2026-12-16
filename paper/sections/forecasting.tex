@@ -1,0 +1,85 @@
+\section{Forecasting: Layer A}\label{sec:forecast}
+
+\subsection{Target, features and models}
+The target is the cross-sectionally demeaned next-month EUR return $\tilde r_{i,t+1}$. Because every
+active policy is fully invested in the industries, only relative forecasts matter
+(\cref{lem:target} below), and demeaning removes the common market component that no policy uses.
+The eight characteristics, rank-normalized to $[-1,1]$ each month with month-$t$ data only, are
+12--1 momentum, one-month reversal, one- and twelve-month volatility, 60-month market beta,
+book-to-market, average firm size and number of firms. LightGBM additionally sees the term spread,
+the default spread and trailing market volatility.
+
+The models are a zero forecast (M0), the expanding historical mean (M1), OLS on momentum,
+book-to-market and size (M2), ridge (M3), elastic net (M4) and LightGBM (M5). Ridge is solved by
+the SVD, $\hat\beta_\lambda=V\,\mathrm{diag}\big(d_j/(d_j^2+\lambda)\big)U^\top y$, which is stable
+for any $\lambda>0$ and avoids forming $(X^\top X+\lambda I)^{-1}$.
+
+\subsection{Walk-forward}
+For test year $y$, the training block is 1970-01 to $(y-6)$-11, the validation block $(y-5)$-01 to
+$(y-1)$-11 (59 months; hyperparameters and early stopping), and the test block the twelve months of
+$y$. One month is purged at each boundary, so that no label of a fitting block falls in the block it
+serves (D-005). Labels are one month and non-overlapping and features use only past data, so no
+further embargo is needed \citep{lopezdeprado2018}. LightGBM runs deterministically on one thread,
+which made the holdout refit reproducible to $10^{-10}$.
+
+\subsection{Tests}
+Information coefficients are monthly Spearman correlations between forecast and realized target;
+their mean is tested with Newey--West standard errors \citep{neweywest1987} and a fixed-$b$ critical
+value, and families are corrected by Holm's procedure \citep{holm1979}. Losses are compared by the
+Diebold--Mariano test on monthly cross-sectional mean squared errors \citep{dieboldmariano1995};
+the nested OLS-3 model is compared with ridge by the Clark--West test \citep{clarkwest2007}.
+$R^2_{oos}=1-\sum(\tilde r-\hat r)^2/\sum\tilde r^2$ is measured against the zero forecast
+\citep{gkx2020}.
+
+\subsection{Results}
+\Cref{tab:h1} reports H1. No characteristic has a mean IC distinguishable from zero after Holm's
+correction; momentum is the strongest, with an unadjusted two-sided $p$ of 0.071. Failure to reject
+is not evidence that the characteristics are useless. The minimum detectable mean IC at 80\% power
+(computed after the results were seen, so descriptive only) is about 0.05--0.08. Effects as large
+as the 1970--1999 momentum IC of about 0.075 would probably have been detected; effects of the size
+estimated here would not.
+
+\begin{table}[t]
+\centering
+\caption{H1: mean rank IC of each characteristic with next-month demeaned EUR returns, feature
+months 2000-01 to 2023-08 ($T=284$). Two-sided tests with Newey--West standard errors; Holm over
+the eight characteristics.}
+\label{tab:h1}
+\input{tables/h1}
+\end{table}
+
+\Cref{tab:layer_a} reports H1-model and H2, and the same quantities on the holdout. Ridge's mean IC
+of 0.025 exceeds the one-sided fixed-$b$ 5\% critical value on its own, but neither model survives
+Holm's correction over the two (H1-model not rejected). LightGBM does not have lower loss than ridge
+or elastic net (H2 not rejected; Diebold--Mariano $t=-0.15$ against ridge). Every model other
+than M0 has negative $R^2_{oos}$ against the zero forecast over 2000--2023 (between $-0.01\%$ and
+$-0.25\%$), and the Clark--West test does not favour ridge over the nested OLS-3 ($t=0.51$). On the 36 holdout months, neither IC is
+distinguishable from zero, and LightGBM's loss is higher than ridge's (DM $t=-3.92$, nominal, in
+the direction opposite to H2).
+
+\begin{table}[t]
+\centering
+\caption{Layer A. Columns 2--5: the out-of-sample period $\mathcal O$ (2000--2023, 284 months;
+one-sided tests, Holm over the two models). Columns 6--8: the holdout $\Hblk$ (36 months;
+descriptive). $R^2_{oos}$ is
+relative to the zero forecast.}
+\label{tab:layer_a}
+\input{tables/layer_a}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{ic_series}
+\caption{Monthly rank IC of M5 and M3 with twelve-month moving averages. The shaded region is the
+holdout.}
+\label{fig:ic}
+\end{figure}
+
+\paragraph{Model used in Layer C.} The pre-registered rule picks the model with the lower mean
+validation loss pooled over the refits whose test years fall in $\Kblk$. It selected M5. This is a
+tie-break between models whose test performance cannot be told apart, not a claim that M5 is
+better.
+
+\paragraph{Reading.} The forecasts carry, at most, weak cross-sectional information at the industry
+level, and nonlinearity does not help. This sets the scale of what any policy can extract
+(\cref{sec:results}).

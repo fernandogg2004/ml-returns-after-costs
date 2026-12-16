@@ -1,0 +1,22 @@
+# Dashboard theme and runtime.
+# Run from the repository root:  uv run streamlit run app/Home.py
+
+[browser]
+gatherUsageStats = false   # no telemetry: the dashboard makes no network calls
+
+[server]
+headless = true
+runOnSave = false
+
+[theme]
+base = "light"
+primaryColor = "#1e8449"            # P3 green: the selected-capital marker and links
+backgroundColor = "#f5f7f4"         # soft paper
+secondaryBackgroundColor = "#f0f2ef"
+textColor = "#1b2a2f"
+linkColor = "#1e8449"
+borderColor = "#d8dee4"
+font = "sans-serif"                 # Streamlit's bundled Source Sans: no font download
+codeFont = "monospace"
+baseRadius = "0.25rem"
+showSidebarBorder = true

@@ -1,0 +1,121 @@
+\section{The decision problem}\label{sec:decision}
+
+\subsection{The common target}
+All active policies trade towards one target. With $\hat\mu_m$ the forecast and $\hat\Sigma_m$ the
+Ledoit--Wolf covariance \citep{ledoitwolf2004} formed at origin $m-1$ (60 monthly EUR returns;
+D-007), both in monthly units,
+\begin{equation}\label{eq:target}
+w^*_m(\gamma)=\arg\max_{w\in\Delta_N}\ \hat\mu_m^\top w-\tfrac\gamma2\,w^\top\hat\Sigma_m w,
+\qquad \Delta_N=\{w\ge0,\ \mathbf 1^\top w=1\},\quad N=49 .
+\end{equation}
+
+\begin{lemma}[Existence, uniqueness, level invariance]\label{lem:target}
+If $\hat\Sigma_m\succ0$, then $w^*_m$ exists and is unique, and replacing $\hat\mu_m$ by
+$\hat\mu_m+c\mathbf 1$ leaves it unchanged.
+\end{lemma}
+
+\begin{lemma}[Stability under forecast error]\label{lem:stab}
+For two forecasts $\hat\mu^{(1)},\hat\mu^{(2)}$ with the same $\hat\Sigma\succ0$, the targets satisfy
+$\|w^{(1)}-w^{(2)}\|_2\le\|\hat\mu^{(1)}-\hat\mu^{(2)}\|_2/(\gamma\lambda_{\min}(\hat\Sigma))$.
+\end{lemma}
+\noindent Proofs are in \cref{app:proofs}. Ledoit--Wolf shrinkage towards a scaled identity
+guarantees $\hat\Sigma\succ0$. \Cref{lem:target} is why the demeaned target of \cref{sec:forecast}
+loses nothing. \Cref{lem:stab} is the constrained version of the familiar
+$\hat w-w^*=\gamma^{-1}\Sigma^{-1}\varepsilon$: forecast noise moves the target by at most its size
+over $\gamma\lambda_{\min}$, and so generates turnover that a policy must either pay for or ignore.
+
+\subsection{Policies}
+\begin{description}
+\item[P0, passive plan (benchmark).] $C_0-F$ is invested in the market ETF in month 0 by a regular
+order; every contribution is invested by a fee-free plan instalment in the same ETF. P0 never sells
+before $T$.
+\item[P1, naive rebalancing.] Every month, regular orders take the holdings to $w^*$, sells first;
+the wealth to allocate, net of that month's fees and spreads, is a fixed point that the code solves
+exactly. Contributions use regular orders too.
+\item[P2, contributions only.] The initial capital goes to $w^*$ by regular orders. Afterwards P2
+never sells: each month the plan allocation $b$ solves
+$\min_{b\ge0,\ \mathbf 1^\top b=A}\tfrac12(b-d)^\top\hat\Sigma(b-d)$, with $d=w^*(V+A)-V$ the
+shortfall from target and $A$ the cash available. With $\hat\Sigma=I$ this is water-filling.
+\item[P3, no-trade band.] An asset whose weight is more than $\delta$ above (below) target is sold
+down (bought up) to target by regular orders, with the buys funded only by the sales; contributions
+then follow P2's rule. $\delta\to\infty$ gives P2 and $\delta=0$ trades every deviation. The
+calibration on $\Kblk$ chose $\delta=0.25$, the largest value on the pre-registered grid.
+\item[P4, single-period MIQP (exploratory, D-008).] Each month it maximizes
+$\hat\mu^\top w-\tfrac\gamma2w^\top\hat\Sigma w$ minus the fees, spreads and incremental tax of the
+month's trades, all divided by wealth, with binary order indicators, exact FIFO lot selection and a
+cardinality limit ($K=5$, no minimum position, no-rebuy rule on, chosen on $\Kblk$).
+\end{description}
+
+\begin{assumption}[Restricted policy classes]\label{ass:classes}
+With fixed costs the optimal policy is of impulse type: no trade inside a region and a jump to an
+interior target at its boundary \citep{korn1998,oksendal2002,liu2004}. No result covers CRRA
+utility, 49 assets, taxes and scheduled plans together. P1--P4 are therefore restricted rules, not
+approximations of the optimum with a known error.
+\end{assumption}
+
+\paragraph{The single-period objective of P4.} Expected return and risk are per month; costs and
+taxes are one-off amounts divided by wealth. Charging a one-off cost against one month of expected
+return makes P4 trade only when a single month's expected gain exceeds the full cost of the trade.
+This is a property of the pre-registered objective, not an error, and it predicts that P4 trades
+little beyond the free plan buys.
+
+\subsection{Why the value of a signal depends on capital}
+Write $W_T^{\pi}(C_0,a)$ for after-tax terminal wealth on a given path under policy $\pi$.
+
+\begin{proposition}[Homogeneity without absolute frictions]\label{prop:homog}
+Suppose (i) every cost is proportional to the amount traded; (ii) the tax on the annual savings
+base is $T(B)=\tau\max(B,0)$, with the carryforward and the two-month rule applied per unit;
+(iii) the policy is positively homogeneous: if the account state, cash and contribution are
+multiplied by $k>0$, its orders are multiplied by $k$; (iv) there is no rounding of units and no
+minimum order. Then on every path $W_T^\pi(kC_0,ka)=k\,W_T^\pi(C_0,a)$, and for CRRA utility
+$\CE^\pi(kC_0,ka)=k\,\CE^\pi(C_0,a)$. Hence $\Delta(kC_0,ka)/(kC_0+kHa)$ does not depend on $k$.
+\end{proposition}
+\begin{proof}
+By induction over the events of \cref{sec:setting}. Suppose the state at a decision is the
+scaled one. By (iii) the orders are scaled; by (i) the fees and spreads, and so the resulting cash
+and units, are scaled; per-unit lot costs and per-unit two-month attachments are unchanged, so every
+realized result is scaled; by (ii) $T(kB)=kT(B)$, so the tax and any forced sale are scaled; by
+(iv) nothing is lost to rounding. The state at the next decision is therefore the scaled one, and
+so is terminal wealth. Finally, $U_\gamma(kW)=k^{1-\gamma}U_\gamma(W)$, so
+$\CE(kW)=U_\gamma^{-1}\big(k^{1-\gamma}\E U_\gamma(W)\big)=k\,\CE(W)$.
+\end{proof}
+
+Every condition fails in our setting, and each failure is a channel through which capital matters:
+the \EUR{1} fee is absolute; the scale is progressive; units are floored to four decimals and orders
+below \EUR{1} are dropped; and P4's cardinality and cash floor are absolute. The simplest
+counterexample to (i): investing $C_0$ in one asset by one regular order with gross return $R$ gives
+$(C_0-F)R$, whose ratio to $C_0$ is $(1-F/C_0)R$, so the cost of the order is
+$100F/C_0$ per cent of capital: 2\% at \EUR{50} and 0.002\% at \EUR{50{,}000}.
+\begin{remark}
+The design fixes $a=\EUR{100}$ and varies $C_0$, so it does not scale contributions with capital.
+Even without absolute frictions, $\Delta(C_0)/(C_0+Ha)$ could then change with $C_0$, because the
+mix of initial capital and contributions changes. The proposition says what would be constant; it
+does not attribute an observed change to the fee. That attribution is the job of the Shapley
+decomposition in \cref{sec:results}.
+\end{remark}
+
+\subsection{The value of information and its empirical counterpart}
+Let $\Pi(\mathcal I)$ be the set of admissible policies whose decisions are measurable with respect
+to an information flow $\mathcal I$, and $V(C,\mathcal I)=\sup_{\pi\in\Pi(\mathcal I)}\E\,U_\gamma(W_T^\pi)$.
+
+\begin{proposition}[Free information has non-negative value]\label{prop:voi}
+If $\mathcal I_{base}\subseteq\mathcal I_{ML}$ and actions, costs, objective and dynamics are the
+same under both, then $V(C,\mathcal I_{ML})\ge V(C,\mathcal I_{base})$ for every $C$.
+\end{proposition}
+\begin{proof}
+A policy measurable with respect to the smaller flow is measurable with respect to the larger, and
+the set of admissible actions is the same, so $\Pi(\mathcal I_{base})\subseteq\Pi(\mathcal I_{ML})$.
+A supremum over a larger set is no smaller.
+\end{proof}
+
+The proposition is about suprema. It says nothing about P1--P4, which are fixed rules fed with an
+estimated forecast: the M5 version of a policy is not the best policy that could use M5's
+information. We therefore measure the empirical counterpart,
+\[
+\Delta^{ML}_j(C_0)=\CE(P_j,\text{M5})-\CE(P_j,\text{M0}),\qquad j\in\{\mathrm{P1},\mathrm{P2},
+\mathrm{P3}\},
+\]
+where M0 is the zero forecast with the same $\hat\Sigma$, so that the M0 target is the long-only
+minimum-variance portfolio. $\Delta^{ML}_j<0$ is possible and is a finding, not a contradiction of
+\cref{prop:voi}. Without this contrast, $\Delta(C_0)$ against P0 would mix three things: the
+forecast, the low-volatility tilt of the risk term, and the choice of industries over the market.

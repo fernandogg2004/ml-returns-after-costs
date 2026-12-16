@@ -1,0 +1,148 @@
+\section{Results}\label{sec:results}
+
+All results in this section come from runs logged before inspection. H4 and H5 are confirmatory;
+everything else is secondary, diagnostic or exploratory and is labelled so. Monte Carlo standard
+errors of $\widehat\Delta$ are at most 9\% of the replicate standard deviation $\hat\sigma$ in the
+confirmatory run (4\% at small $C_0$).
+
+\subsection{H4: policies that use the forecast against the passive plan}
+\Cref{tab:conf} and \cref{fig:delta} report $\widehat\Delta(C_0)$ and the simultaneous bands. H4 is
+not rejected at any initial capital, for P2 or P3. Both point estimates are negative everywhere: the
+shortfall is about 7.5\% of the money paid in at \EUR{50} and 22--24\% at \EUR{50{,}000}. The bands
+are four to five times wider than the estimates, so they contain economically large differences of
+either sign; no equivalence margin was registered, and none is claimed. The break-even sets are as
+uninformative as they can be: the inner set is empty and the outer set is the whole grid. Of the
+bootstrap replicates, 79\% (P2) and 81\% (P3) never cross zero along the grid.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Confirmatory results on $\Eblk$, \EUR{} after tax, $\gamma=5$, $H=120$. Point estimates on
+2{,}000 paths and simultaneous sup-$t$ bands ($B=500$, $M=200$); level $1-0.05/2$ for each H4
+comparison and $0.95$ for H5.}
+\label{tab:conf}
+\input{tables/confirmatory}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{delta_bands}
+\caption{$\widehat\Delta(C_0)$ as a share of the money paid in, with simultaneous bands.}
+\label{fig:delta}
+\end{figure}
+
+\subsection{H5: trading less against trading naively}
+H5 is rejected in favour of P3 at every $C_0\le\EUR{10{,}000}$, eight of the ten grid points,
+simultaneously at 95\%: the lower ends of the band run from \EUR{1{,}412} at $C_0=\EUR{50}$ to
+\EUR{377} at \EUR{10{,}000}. At \EUR{25{,}000} and \EUR{50{,}000} the band contains zero. No
+replicate crosses zero anywhere on the grid. The point estimate is large, 58\% of the money paid in
+at \EUR{50} and 88\% at \EUR{50{,}000}, but it should be read with the coverage result of
+\cref{sec:eval}: if the upward bias found in the synthetic study carried over to $\Eblk$ (an
+unverified approximation), the band would stay above zero only for $C_0\le\EUR{1{,}000}$.
+
+\subsection{Secondary scenarios}
+Across the 22 scenarios (\cref{fig:forest}), the P3$-$P1 point estimate is positive at every $C_0$
+in every scenario, and its nominal band excludes zero everywhere except with $\gamma=2$, $H=240$,
+the Kelly-type target and, above \EUR{1{,}000}, the M0 forecast. No P2$-$P0 or P3$-$P0 band
+excludes zero, with one pointwise exception at $H=24$ whose simultaneous band contains zero. At
+$H=24$, the one horizon whose band passed a coverage study, the picture is the same: H4-type
+comparisons cannot be distinguished from zero, while P3$-$P1 is above zero on the whole grid
+(simultaneous band, secondary). These scenarios share paths and are not independent replications.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{secondary_forest}
+\caption{Secondary scenarios at $C_0=\EUR{1{,}000}$: $\widehat\Delta$ as a share of the money paid
+in, with nominal pointwise 95\% bands.}
+\label{fig:forest}
+\end{figure}
+
+\subsection{The value of the forecast inside each policy}
+$\widehat\Delta^{ML}_j$ (\cref{sec:decision}) at $C_0=50/1{,}000/10{,}000/50{,}000$ is
+$-1{,}870/-2{,}366/-7{,}110/-28{,}285$ for P1, $1{,}039/1{,}309/2{,}623/3{,}330$ for P2 and
+$995/1{,}140/1{,}941/4{,}873$ for P3. Every nominal band contains zero; at \EUR{1{,}000} their half-width
+is about 3.5 times the point value. At the point estimates, the forecast adds about 8--10\% of the
+money paid in to P2 and P3, and subtracts from P1, where a more informative target means more
+trading and more fees. That is what \cref{prop:voi} allows for a fixed rule. It also suggests that
+P2's and P3's shortfall against P0 is mostly not the forecast's fault: at \EUR{1{,}000}, P2$-$P0 is
+about $-\EUR{2{,}200}$ with the zero forecast and $-\EUR{870}$ with M5. The rest is the risk-based
+tilt away from the market, net of costs. This is an interpretation of point estimates whose bands
+contain zero.
+
+\subsection{Why: the forecast barely reaches the portfolio}
+\Cref{fig:tc} shows the transfer coefficient. Even the target $w^*$ has $TC\approx0.30$ against
+cap weights: the long-only, fully invested mean--variance target spends little of its active risk on
+the forecast. P1 holds the target and inherits that value. P2 and P3 steer only the \EUR{100}
+contributions and otherwise hold an ageing book, so their median TC is 0.004--0.008 at small $C_0$
+and slightly negative at \EUR{50{,}000}. In the language of the fundamental law, an approximation
+used only to interpret, $IR\approx TC\cdot IC\sqrt{BR}$: with $IC\approx0.02$ and $TC\approx0.01$,
+there is almost nothing to extract.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{transfer_coefficient}
+\caption{Transfer coefficient per policy, against cap weights; median over 200 point-estimate
+paths.}
+\label{fig:tc}
+\end{figure}
+
+\subsection{Why: what the rebalancing loss is made of}
+The Shapley decomposition (\cref{fig:shapley}) splits the P3$-$P1 gap into a frictionless part and
+the shares of the fee, the spread and the tax. The fee's share is about \EUR{1.6}--1.8 thousand at
+every $C_0$, with a nominal band that excludes zero: a real but minor part, 22\% of the gap at
+\EUR{50}, 20\% at \EUR{1{,}000} and 3\% at \EUR{50{,}000}. The spread's share grows with capital, as
+a proportional cost should. Taxes narrow the gap, plausibly because P1's frequent sales realize
+losses that defer its tax (not tested). The largest term, 73--91\% of the total, is the frictionless
+gap: even with no fee, spread or tax, P3 beats P1 at the point estimate, because P1 holds the
+forecast target and P3 a near-passive book. That band only just contains zero, so this reading is
+weaker than the friction shares. The registered intuition that ``most of the gap is P1's fees'' is
+not supported. For P2$-$P0 and P3$-$P0 the frictions explain almost nothing: their shares are below
+\EUR{100} in absolute value.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{shapley_P3_P1}
+\caption{Shapley decomposition of the P3$-$P1 gap, as a share of the money paid in; nominal
+pointwise bands.}
+\label{fig:shapley}
+\end{figure}
+
+\paragraph{Deflated Sharpe ratios.} On the realized $\Eblk$ path every active policy has a negative
+Sharpe ratio against P0, at every $C_0$. After deflating for the 91 logged trials, the probability
+that any has a true Sharpe ratio above the expected maximum of the trials is at most 4.3\% (P4 at
+\EUR{50{,}000}) and below 1\% everywhere else.
+
+\subsection{P4 (exploratory)}
+With $B=M=20$ and nominal bands, P4 is close to P2 at \EUR{1{,}000} and falls behind P2 and P0 as
+capital grows; it beats P1 at \EUR{1{,}000} by about as much as P3 does (\EUR{8{,}198} against
+\EUR{8{,}278}). Of 180{,}000 MIQP solves, none fell back to P2 and 3.6--6.5\% hit the time limit.
+Nothing here goes beyond exploration.
+
+\subsection{The holdout}
+The 36 holdout months were opened once, with every forecast refit reproducing the Phase-3 values to
+$10^{-10}$. On $\Hblk$, neither model's IC is distinguishable from zero (\cref{tab:layer_a}).
+\Cref{tab:hold} reports the realized after-tax wealth of each policy on the one holdout path: P1 is
+last at $C_0\le\EUR{10{,}000}$, P0 is the best or within 4\% of the best at every $C_0$, and at
+\EUR{50{,}000} P3 and P4 end below P1. A single three-year path has no
+confirmatory weight; it is consistent with the results on $\Eblk$.
+
+\begin{table}[t]
+\centering
+\caption{Holdout $\Hblk$ (2023-10 to 2026-09, one realized path, $H=36$): after-tax liquidated
+wealth, \EUR{}. Descriptive.}
+\label{tab:hold}
+\input{tables/holdout}
+\end{table}
+
+\subsection{What these results do and do not justify}
+\begin{itemize}
+\item \textbf{Justified.} With these forecasts and frictions, a no-trade band has a higher
+after-tax CE than naive monthly rebalancing for every initial capital up to \EUR{10{,}000}
+(simultaneous 95\%); and this design cannot tell the ML-target policies apart from a passive plan
+at any capital level.
+\item \textbf{Not justified.} That ML signals have no value (H4 is a non-rejection with conservative
+bands, and the VOI point estimates for P2 and P3 are positive); that the passive plan is better (no
+band lies below zero); that the fee is what makes rebalancing costly (the Shapley result says
+otherwise); any claim about real sector ETFs, other periods' tax law, or another broker's costs.
+\end{itemize}

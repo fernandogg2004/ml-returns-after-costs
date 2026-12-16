@@ -1,0 +1,93 @@
+\section{Evaluation method: Layer C}\label{sec:eval}
+
+\subsection{Estimand}
+For policy $j$ and initial capital $C_0\in\mathcal C$,
+\[
+\CE^j_\gamma(C_0)=U_\gamma^{-1}\big(\E\,U_\gamma(W^j_T)\big),\qquad
+\Delta_j(C_0)=\CE^j_5(C_0)-\CE^{\mathrm{P0}}_5(C_0),
+\]
+where $W_T$ is after-tax liquidated terminal wealth and the expectation is over the joint law of
+monthly bundles. We compare certainty equivalents, not mean wealth: with $\gamma>0$,
+$\E[W^A-W^P]\neq\Delta$. Effects are also reported relative to the money paid in, $C_0+Ha$.
+
+\begin{lemma}[One ruinous path forces $\CE=0$]\label{lem:ruin}
+For $\gamma>1$, if $W_T\le0$ on any simulated path, then the sample mean of $U_\gamma(W_T)$ is
+$-\infty$ and $\widehat\CE=0$.
+\end{lemma}
+\noindent This follows from $U_\gamma(W)\to-\infty$ as $W\downarrow0$; it is a consequence of the
+registered utility, not a choice. No such path occurred in any confirmatory run. The estimate is
+computed in logs, $\widehat\CE=\exp\big(\tfrac1{1-\gamma}\mathrm{LSE}_m((1-\gamma)\log W_m)-
+\tfrac{\log M}{1-\gamma}\big)$, which avoids overflow at $\gamma=5$.
+
+\subsection{Two-level stationary bootstrap}
+The resampling unit is a whole bundle-month, which keeps the cross-section and the pairing of
+forecast and outcome intact. Indices come from the stationary bootstrap \citep{politisromano1994}
+with mean block length chosen on $\Kblk$ by the automatic rule of \citet{politiswhite2004} with the
+correction of \citet{patton2009}, applied to the market return and to the active return of the
+target portfolio, taking the larger. The rule gave a block length of 2.
+\begin{itemize}
+\item \textbf{Inner level.} From a history, draw $M$ paths of $H=120$ months. Every policy and every
+$C_0$ runs on the same paths (common random numbers), so $\widehat\Delta_j(C_0)$ is a paired
+difference.
+\item \textbf{Outer level.} Draw $B$ pseudo-histories of 141 months from $\Eblk$ by the same
+bootstrap and run fresh inner paths on each, giving replicates $\widehat\Delta^{*b}_j(C_0)$.
+\item \textbf{Budget.} $B=500$, $M=200$ and $M_0=2{,}000$ point-estimate paths for P0--P3;
+$B=M=20$ at three capital levels for the exploratory P4. One root seed spawns every stream, so
+results do not depend on parallel scheduling.
+\end{itemize}
+
+\begin{assumption}[Bootstrap validity]\label{ass:boot}
+The stationary bootstrap is consistent for smooth functions of means under mixing. $\widehat\Delta$
+is a complicated path functional of resampled months, so validity is not claimed; it was checked by
+simulation (below).
+\end{assumption}
+
+\subsection{Simultaneous bands and the confirmatory reading}
+With $\hat\sigma_j(C)$ the standard deviation of the replicates, the band is
+\[
+\widehat\Delta_j(C)\pm\hat c_j\,\hat\sigma_j(C),\qquad
+\hat c_j=q_{1-\alpha_j}\Big(\max_{C\in\mathcal C}\frac{|\widehat\Delta^{*b}_j(C)-\widehat\Delta_j(C)|}
+{\hat\sigma_j(C)}\Big),
+\]
+the sup-$t$ band of \citet{montielolea2019}, with $\alpha_j=0.05/2$ for each policy in H4 and
+$\alpha=0.05$ for H5. A grid point whose band lies entirely above (below) zero is a rejection at the
+simultaneous level. The break-even set is bracketed on the grid by
+$\{\ell_j\ge0\}\subseteq\mathcal B_j\subseteq\{u_j\ge0\}$, where $\ell_j,u_j$ are the band's ends. We
+also report how many replicates cross zero 0, 1 or at least 2 times along the grid; this summarizes
+resampling variability and is not a posterior probability.
+
+\subsection{Calibration on $\Kblk$}
+Policy parameters were chosen on $\Kblk$ before any Layer-C run on $\Eblk$: $\delta$ from the six
+values $0.005$, $0.01$, $0.02$, $0.05$, $0.10$ and $0.25$, and P4's 12 configurations, maximizing $\widehat\CE_5$ at
+$C_0=\EUR{1{,}000}$ on common paths. Differences within two paired Monte Carlo standard errors were
+broken towards less trading. Every configuration was logged before inspection, and the chosen
+values were committed before the evaluation run.
+
+\subsection{What the simulation check showed}
+On 200 synthetic histories with the same horizon and history length as the design
+($H=120$, $T=141$; P2 against P0), the band had coverage 1.00: valid but conservative. The point estimate was
+biased upwards by about 1.1 true sampling standard deviations at small $C_0$, because 120-month paths
+drawn from a 141-month history reuse the same months. This was found before the evaluation run and
+led to one change, D-009: a two-year horizon, $H=24$, whose band passed a fresh coverage study, is
+reported as a secondary analysis. The primary horizon and its band are unchanged; the bias is used
+only as a reading aid in \cref{sec:results}, never to shift or shrink a band.
+
+\subsection{Secondary analyses and diagnostics}
+Twenty-two scenarios change one element of the primary configuration each: fees, spreads, plan fee
+and day, contribution size, tax off and alternative readings of the tax law, $\gamma$, horizon, the
+M0 forecast (for $\Delta^{ML}$) and a Kelly-type target. They
+use $B=M=100$ and pointwise nominal bands, and share paths with a same-budget baseline, so they are
+correlated with one another and are not independent replications. Three diagnostics explain the
+results:
+\begin{itemize}
+\item \textbf{Transfer coefficient.} With $\alpha_m$ the demeaned forecast and $\Delta w_m$ the active
+weights against cap weights,
+$TC_m=\Delta w_m^\top\alpha_m/(\|\Delta w_m\|_{\hat\Sigma}\,\|\alpha_m\|_{\hat\Sigma^{-1}})$
+\citep{clarke2002}. It is computed with a Cholesky factor and a triangular solve, never an inverse.
+The loss from frictions is $TC_m(w)-TC_m(w^*)$.
+\item \textbf{Shapley decomposition.} The three frictions (fee, spread, tax) are switched off in
+all $2^3$ combinations on the same paths, and the Shapley value attributes a CE difference to each
+friction.
+\item \textbf{Deflated Sharpe ratio} \citep{bailey2014}, with the number of trials taken from the
+experiment log.
+\end{itemize}

@@ -1,0 +1,15 @@
+# Data are reproducible from cached downloads; never committed
+/data/
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.hypothesis/
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

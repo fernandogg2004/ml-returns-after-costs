@@ -1,0 +1,23 @@
+spec: docs/math/evaluation.md §6.1; applies to every Layer-C run, incl. D-009 H=24
+P3:
+  delta: 0.25
+P4:
+  K: 5
+  p_min: 0.0
+  no_rebuy: true
+  time_limit: 20.0
+k_block_length: 2.0
+seed: 20261125
+calibration:
+  git_hash: 18b0625b1b49232f5d6d2a9ab05db87b837e75fc
+  config_hash: 569b71feaf1f8a28
+  data_snapshot_hash: b0be024980830195
+  jobs_sha256: 199c7a1cf8f428ff
+  c0: 1000.0
+  costs:
+    fee: 1.0
+    plan_fee: 0.0
+    half_spread: 0.0010254390760869574
+  paths:
+    P3: 500
+    P4: 20

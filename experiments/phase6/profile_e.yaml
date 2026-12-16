@@ -1,0 +1,22 @@
+provenance:
+  git_hash: fc713bd6f03f6a0aea7a7929b1f394b54f0d1bc5
+  config_hash: f9b163df2e7980c4
+  freeze_sha256: c0e63e785112c853
+  data_snapshot_hash: b0be024980830195
+tbar_cpu_s: 1.0096484375
+job_cpu_s:
+- 200.0625
+- 200.546875
+- 203.5
+- 202.296875
+- 203.453125
+- 201.203125
+- 200.34375
+- 202.609375
+- 201.25
+- 201.859375
+- 202.46875
+- 203.5625
+workers: 12
+projected_days: 0.9932883933738428
+b_gate: 500

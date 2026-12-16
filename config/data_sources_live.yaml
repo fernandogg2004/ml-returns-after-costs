@@ -1,0 +1,41 @@
+# Live-record sources (docs/math/live_record.md §2, deviation D-013).
+# S1-S4 exactly as config/data_sources.yaml. S5 (the same four FRED series) comes from the FRED
+# API, because fredgraph.csv times out from GitHub's runners. The key is read from the
+# environment variable named in key_env (a GitHub secret) and appended as &api_key= only when
+# the request is sent: it is never written to a manifest, a file or the log.
+# This product uses the FRED API but is not endorsed or certified by the Federal Reserve Bank
+# of St. Louis.
+user_agent: research-data-snapshot/0.1   # generic client name (privacy: no personal contact)
+timeout_seconds: 120
+sources:
+  - id: S1_ind49_monthly
+    url: https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/49_Industry_Portfolios_CSV.zip
+    filename: 49_Industry_Portfolios_CSV.zip
+  - id: S2_ind49_daily
+    url: https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/49_Industry_Portfolios_daily_CSV.zip
+    filename: 49_Industry_Portfolios_daily_CSV.zip
+  - id: S3_ff3_monthly
+    url: https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_CSV.zip
+    filename: F-F_Research_Data_Factors_CSV.zip
+  - id: S3_ff3_daily
+    url: https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_daily_CSV.zip
+    filename: F-F_Research_Data_Factors_daily_CSV.zip
+  - id: S4_ecb_usd_eur
+    url: https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?format=csvdata
+    filename: EXR_D_USD_EUR_SP00_A.csv
+  - id: S5_fred_GS10
+    url: https://api.stlouisfed.org/fred/series/observations?series_id=GS10&file_type=json
+    key_env: FRED_API_KEY
+    filename: GS10.json
+  - id: S5_fred_TB3MS
+    url: https://api.stlouisfed.org/fred/series/observations?series_id=TB3MS&file_type=json
+    key_env: FRED_API_KEY
+    filename: TB3MS.json
+  - id: S5_fred_BAA
+    url: https://api.stlouisfed.org/fred/series/observations?series_id=BAA&file_type=json
+    key_env: FRED_API_KEY
+    filename: BAA.json
+  - id: S5_fred_AAA
+    url: https://api.stlouisfed.org/fred/series/observations?series_id=AAA&file_type=json
+    key_env: FRED_API_KEY
+    filename: AAA.json

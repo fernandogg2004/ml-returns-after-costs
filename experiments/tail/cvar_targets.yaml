@@ -1,0 +1,28 @@
+provenance:
+  git_hash: 49fb101681f6391f6dcddb03a4ca98e44101f8f8-dirty
+  config_hash: 2e009bb319eeeeaf
+  data_snapshot_hash: b0be024980830195
+beta: 0.9
+gamma_ref: 5.0
+lambda_grid:
+- 0.25
+- 0.5
+- 1.0
+- 2.0
+- 4.0
+- 8.0
+median_vol_mv_K: 0.037858458792142544
+median_vol_cvar_K:
+  0.25: 0.0364036937084339
+  0.5: 0.0352817523313112
+  1.0: 0.034432922185971444
+  2.0: 0.03423535299253151
+  4.0: 0.034085198245726846
+  8.0: 0.03355277899013716
+lambda_star: 0.25
+origins: 2000-01..2023-08
+share_l1_gt_0.10: 0.9964788732394366
+median_l1: 1.0292555256644165
+median_holdings:
+  cvar: 6.0
+  mv: 7.0

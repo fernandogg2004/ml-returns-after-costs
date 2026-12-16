@@ -1,0 +1,88 @@
+# Phase 6(h4h) holdout freeze (docs/math/diagnostics.md §7; prereg §7; evaluation.md §10).
+# Committed before any holdout byte is read. open_holdout() refuses H unless this file is
+# committed and clean and nothing under src/, scripts/, config/ changed since code_commit.
+# One run: scripts/phase6/holdout_h.py (no arguments). A second opening needs --repeat REASON,
+# which is written to experiments/holdout_access.log and disclosed.
+code_commit: 09e0213185a8dce2ad99a9a51a0fed8f321bd8ec
+frozen_on: '2026-12-14'
+holdout:
+  bundle_months: 2023-10..2026-09
+  origins: 2023-09..2026-08
+  source: config/data_snapshot.yaml (fixed 2026-11-19)
+forecasts:
+  model_layer_c: M5_lgbm (prereg §7 selection, Phase 6)
+  also_run:
+  - M0_zero
+  - M3_ridge
+  refit_rule: 'return_forecasting.md §4: per test year y, train 1970-01..(y-6)-11, validation (y-5)-01..(y-1)-11,
+    test y; purge one month each side; LightGBM deterministic, one thread'
+  test_years:
+  - 2023
+  - 2024
+  - 2025
+  - 2026
+  reproduction_check: every refitted row up to 2023-08 equals experiments/phase3/forecasts.parquet to
+    1e-10, else stop
+targets_and_sigma: precompute_targets.compute_targets and load.build_store, unchanged (D-007 EUR Sigma,
+  Ledoit-Wolf 60 months)
+policies:
+  P3:
+    delta: 0.25
+  P4:
+    K: 5
+    p_min: 0.0
+    no_rebuy: true
+    time_limit: 20.0
+  selected_file: config/experiments/phase6_selected.yaml
+primary_configuration:
+  scenario: R0 of config/experiments/phase6_secondary.yaml
+  gamma: 5.0
+  model: M5
+  monthly_contribution_eur: 100.0
+  spread: S1
+  half_spread:
+    IND: 0.0010254390760869574
+    P0: 0.000186206818181818
+  fee_regular_order: 1.0
+  plan_fee: plan_fee_0
+  tax_on: true
+  frictions_as_of_freeze: config/frictions.yaml (sha256 below)
+reported_set:
+  policies:
+  - P0
+  - P1
+  - P2
+  - P3
+  - P4
+  c0_grid:
+  - 50.0
+  - 100.0
+  - 250.0
+  - 500.0
+  - 1000.0
+  - 2500.0
+  - 5000.0
+  - 10000.0
+  - 25000.0
+  - 50000.0
+  selection: 'none: every policy at every C0 is reported (prereg §7); P4 stays exploratory (D-008)'
+layer_a: 'on the 36 holdout months: IC mean with NW t (M5, M3), R2_oos vs M0, one-sided DM of M5 vs M3;
+  descriptive given T=36'
+layer_c: 'single realized path, index 0..35, H=36: W_T, paid, fees, spreads, taxes, TWR, MWR, max drawdown,
+  TC vs cap and min-variance; descriptive, no bands'
+not_done_on_holdout: no CE, no bootstrap, no hypothesis test of H4/H5, no retuning, no policy choice
+sha256:
+  scripts/phase6/holdout_h.py: 723d9416a082cb7db1c96bf7a518f78a8f629aed02f3ad24bdffde80f6760dbb
+  scripts/phase6/realized_e.py: 76dbc13a71c400c298d7ecf1fd39f2911d78ad9b45b604337aa46cc027123720
+  scripts/phase5/precompute_targets.py: c685186ae944e4d11777a999b5b5f01de30ad7fe941e76a4a010f9b1151903da
+  src/project/data/holdout.py: b16667cbaa0a1b582b9c11760b89828600d96523dffedc31fa3682452a28581f
+  src/project/models/walkforward.py: a6ec29ae7b2e6f1497ba32b51a053c003a17712574347a8e2f54e64814fc6cee
+  src/project/models/adapters.py: d50b52991a00ccc003c3812a9d167704238a16608a560a2c44b8c771b877a56f
+  src/project/evaluation/load.py: 754840cc02a4849ba90102e9a448eea57e221c0f0ba3716bbc3df053215b1a00
+  src/project/evaluation/realized.py: b97684caaf4d8ee4603eec17339be8bbbbee535c0ef4924a0364b1e8dfe69252
+  config/frictions.yaml: 8adf937705b926b5995fae08065c8678a6b7ff019203b5ed72afdec2e87ba0a1
+  config/experiments/phase6_selected.yaml: c0e63e785112c8531da08bd3f643c7615a3822362521598215448d61d4e9d9f2
+  config/experiments/phase6_secondary.yaml: 166c5574d031e88db3fc7e220a74d75c5097ab35ab3185612ad3c3d4b7ce00f5
+  config/data_snapshot.yaml: b0be02498083019501fe136df80cf5018b5e080ded36c0c111a0ff21d5424ad8
+  experiments/phase3/forecasts.parquet: d1d2d4ab8fa5a1e93c857f1b4049255831f12d3813bbec568d7ba295cce721b6
+  data/raw/MANIFEST.yaml: 7ae6f7a04c4ac39719161d90de15b109230578ef1925cdb2cb7f08c814c98a17

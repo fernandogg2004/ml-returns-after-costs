@@ -1,0 +1,29 @@
+provenance:
+  git_hash: 2d7e2b8b2693fb21d40d6da1f713ad56b024e9a9
+  config_hash: af3607cab64834f9
+args:
+  histories: '200'
+  b: '100'
+  m: '100'
+  m0: '500'
+  truth: '100000'
+  workers: '12'
+  out: experiments\phase6
+  no_log: 'False'
+truth_delta:
+- 14.545035723578621
+- -7.229213463841006
+- -3256.3233163594996
+truth_se:
+- 19.5213737283769
+- 27.474524327611615
+- 264.7571989694825
+coverage: 1.0
+mc_se: 0.015411035007422441
+threshold: 0.919177929985155
+pass: true
+median_block: 2.0
+mean_band_width:
+- 1940.0259585998606
+- 2936.7762008306854
+- 30331.546142122297

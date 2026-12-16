@@ -1,0 +1,83 @@
+[project]
+name = "project"
+version = "0.1.0"
+description = "Value of ML signals under fixed transaction costs, periodic contributions and Spanish capital-gains tax"
+authors = [{ name = "Fernando González González" }]
+requires-python = ">=3.11"
+dependencies = [
+    "lightgbm>=4.5",
+    "matplotlib>=3.11.2",
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "pyarrow>=17",
+    "pyscipopt==6.3.0",
+    "pyyaml>=6.0",
+    "scipy>=1.13",
+    "streamlit>=1.68.0",
+]
+
+[tool.uv]
+default-groups = ["dev", "deep"]
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-socket>=0.7",   # enforces "no network calls in tests"
+    "hypothesis>=6.100",
+    "ruff>=0.8",
+    "mypy>=1.13",
+    "pandas-stubs>=2.2",
+    "types-pyyaml>=6.0",
+    "pre-commit>=4.0",
+]
+# H3 deep volatility models (docs/math/h3_deep_volatility.md): CPU-only PyTorch, kept out of
+# the package's own dependencies; installed by default for development, tests and CI.
+deep = ["torch>=2.5"]
+
+[build-system]
+requires = ["uv_build>=0.13,<0.14"]
+build-backend = "uv_build"
+
+# ------------------------------------------------------------------ ruff
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E", "W",   # pycodestyle
+    "F",        # pyflakes
+    "I",        # import order
+    "UP",       # pyupgrade
+    "B",        # bugbear
+    "NPY",      # numpy-specific
+    "SIM",      # simplifications
+    "RUF",      # ruff-specific
+]
+ignore = ["RUF001", "RUF002", "RUF003"]  # allow unicode (σ, Δ, €) in strings/docstrings/comments
+
+# ------------------------------------------------------------------ mypy
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src", "tests"]
+warn_unreachable = true
+
+[[tool.mypy.overrides]]
+module = ["pyarrow.*", "hypothesis.*", "lightgbm.*", "scipy.*"]
+ignore_missing_imports = true
+
+# ------------------------------------------------------------------ pytest
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers --disable-socket"
+xfail_strict = true

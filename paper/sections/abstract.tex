@@ -1,0 +1,27 @@
+\begin{abstract}
+\noindent
+Retail investors on European neobrokers pay a fixed fee per order, can buy through scheduled
+fractional savings plans, add money every month and, in Spain, pay progressive tax on realized
+gains under FIFO and a two-month wash-sale rule. We ask when, and by how much, the value of
+machine-learning (ML) return forecasts survives these frictions. For an investor who starts with
+\EUR{50} to \EUR{50{,}000} and contributes \EUR{100} a month, we compare five policies on an
+event-driven simulator with exact tax lots, using 49 US industry portfolios in euros as a proxy for
+UCITS sector ETFs. The estimand is the difference in after-tax certainty equivalent over ten years,
+$\Delta(C_0)$, with simultaneous confidence bands over a capital grid from a two-level stationary
+bootstrap with common random numbers; hypotheses, levels and policy settings were pre-registered,
+calibrated on 2000--2011 and evaluated on 2012--2023, and a 36-month holdout was run once.
+The forecasts carry little detectable information (mean rank IC about 0.02, not significant after
+correction; LightGBM does not beat ridge). Policies that act on them are not distinguishable from a
+passive savings plan at any capital level; the point estimates favour the passive plan by 7--22\%
+of the money paid in, inside bands four to five times wider. A no-trade-band policy beats naive
+monthly rebalancing for every initial capital up to \EUR{10{,}000}, simultaneously at 95\%. A
+transfer-coefficient diagnostic and a Shapley decomposition show why: the forecast barely reaches
+the friction-aware portfolios, and only about a fifth of the rebalancing loss at \EUR{1{,}000} is
+the fee itself. For this investor, what survives the frictions is not the value of predicting
+better but the value of trading less.
+
+\medskip\noindent\textbf{Keywords:} return predictability, machine learning, fixed transaction
+costs, capital-gains tax, wash-sale rule, certainty equivalent, simultaneous confidence bands,
+pre-registration.\\
+\textbf{JEL:} G11, G17, H24, C14, C53.
+\end{abstract}
