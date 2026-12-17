@@ -1,6 +1,6 @@
 # Robust targets and an approximate dynamic programming policy (P5)
 
-> Status: **approved 2026-12-16** (decisions 1–5 as in §8, the recommended option each). RESEARCH_PLAN.md §1.5, §7.3 and §7.6.
+> Status: **approved 2026-12-16** (decisions 1–5 as in §8, the recommended option each). RESEARCH_PLAN.md §1.5, §7.3 and §7.6. **Completed 2026-12-17:** results in `docs/results/adp.md`.
 >
 > **Evidence status: exploratory.** 𝓔 (2012-01 … 2023-09) has been used for H4/H5 and its results are known; 𝓗 is spent. Nothing here is added to the pre-registration, and no result here can confirm a hypothesis.
 >

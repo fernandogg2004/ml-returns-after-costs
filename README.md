@@ -63,5 +63,5 @@ uv run pytest tests/models/test_deep_nets.py tests/models/test_deep_year.py test
 
 - **Raw data are not included.** The full runs need them; sources are in [`config/data_sources.yaml`](config/data_sources.yaml). Tests that need raw data are skipped.
 - **This is a clean snapshot.** Commit hashes in the notes and run records refer to the private development repository, as do a few intermediate outputs left out here. The daily paper-trading record is also kept there, so the dashboard's live page is empty in this copy.
-- **In progress:** robust portfolio targets and a one-step lookahead policy ([specification](docs/math/adp.md)).
+- **Exploratory extensions** (deep volatility and return models, a CVaR target, a robust target, a one-step lookahead policy) are all inconclusive: see [`docs/results/`](docs/results/).
 - This is research, not investment advice.

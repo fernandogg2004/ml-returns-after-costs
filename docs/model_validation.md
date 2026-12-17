@@ -113,7 +113,7 @@ The developer is not a licensed adviser. A live "recommended policy" output was 
 | A | H1: characteristic IC ≠ 0 (Holm over 8) | not rejected for any characteristic | phase 2 |
 | A | H1-model: forecast IC > 0 (Holm over 2) | not rejected; ridge Holm p = 0.082, M5 p = 0.085 | phase 3 |
 | A | H2: LightGBM lower MSE than ridge / elastic net | not rejected | phase 3 |
-| — | H3: deep volatility models | not run (advanced scope) | phase 4 |
+| — | H3: deep volatility models (LSTM, TCN) vs GARCH-N | inconclusive | `docs/results/h3_deep_volatility.md` |
 | C | H4: P2 − P0, P3 − P0 ≠ 0 (simultaneous, 0.975 each) | not rejected at any C₀; point estimates −7% to −22% of the amount paid | confirmatory |
 | C | H5: P3 − P1 > 0 (simultaneous 0.95) | rejected for C₀ ≤ €10,000; lower band ends €377–1,412 | confirmatory |
 
@@ -124,6 +124,8 @@ The developer is not a licensed adviser. A live "recommended policy" output was 
 **Overfitting control.** Deflated Sharpe ratios with N = 91 logged trials: no active policy's realized-path Sharpe passes (DSR ≤ 0.043).
 
 **Data snooping (added 2026-12-14, diagnostic).** Hansen's SPA and White's Reality Check over the 21 searched signals on 𝒪, with the size measured at the data's own dependence: p_SPA = 0.47, stepM empty; loss version (M1–M5 vs M0) p_SPA = 1.0. PBO by CSCV on the realized 𝒦 path: 0.10 for the P3 δ family, 0.78 for the P4 family (exploratory, D-008). See `docs/results/data_snooping.md` (rerun 2026-12-16 after the fix D-014; p_SPA unchanged at 0.47). With the deep return models added, 29 signals: p_SPA = 0.52 (`docs/results/deep_forecasting.md`).
+
+**Alternative targets and policies (exploratory, added 2026-12-17).** A CVaR target, a robust target (κ = 1) and a one-step lookahead policy (P5) were each compared with P2 and P3 on 𝓔. Every simultaneous band contains 0: inconclusive, not equivalence. Calibration on 𝒦 had preferred P2 to P5. See `docs/results/tail_risk.md` and `docs/results/adp.md`.
 
 ## 6. Sensitivity analysis
 
