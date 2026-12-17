@@ -58,8 +58,8 @@ month it forecasts.
 \subsection{Pre-registration and the experiment log}
 Before any out-of-sample evaluation, the hypotheses, estimands, test levels, multiplicity
 families, the model-selection rule, the calibration rule for policy parameters, the bootstrap
-budget and the holdout procedure were registered. Eleven later deviations (D-001 to D-011) were
-logged and approved before the evaluation each could affect (\cref{app:deviations}). Every run
+budget and the holdout procedure were registered. Fifteen later deviations (D-001 to D-015) were
+logged; \cref{app:deviations} lists them and says which ones corrected a run already made. Every run
 that produced an out-of-sample number was appended to an experiment log \emph{before} its result
 was inspected; the log counts the configurations tried and feeds the deflated Sharpe ratio
 (\cref{sec:results}).
@@ -84,5 +84,9 @@ simultaneous over $\mathcal C$, level $0.05/2$ per policy (D-008).
 \begin{hypothesis}[H5]
 $\CE^{\mathrm{P3}}_5(C_0)-\CE^{\mathrm{P1}}_5(C_0)>0$; simultaneous over $\mathcal C$ at 0.05.
 \end{hypothesis}
-H3, on deep volatility models, belongs to the advanced scope and was not run. The pre-registration
-makes no equivalence claim for any hypothesis.
+\begin{hypothesis}[H3]
+The LSTM and TCN volatility forecasts differ from a Gaussian GARCH(1,1) in expected QLIKE loss
+(two-sided Diebold--Mariano, Holm over 2), with a separate test of equivalence at a margin of $0.0157$.
+\end{hypothesis}
+H3 was registered later, by amendment A-1, before any deep model was run; its result is in
+\cref{sec:ext}. No equivalence margin was registered for any other hypothesis.

@@ -37,3 +37,10 @@ def test_table_written(name: str, tmp_path: Path) -> None:
     p = tb.TABLES[name](tmp_path)
     text = p.read_text("utf-8")
     assert text.startswith("% generated") and text.count(r"\toprule") == 1
+
+
+def test_extension_bands_all_contain_zero() -> None:
+    """The paper says all 60 exploratory bands contain zero: check it on the committed outputs."""
+    comps = [c for f in (tb.CVAR, tb.ADP) for c in tb.load(f)["comparisons"].values()]
+    bands = [(lo, up) for c in comps for lo, up in zip(c["lower"], c["upper"], strict=True)]
+    assert len(bands) == 60 and all(lo < 0 < up for lo, up in bands)

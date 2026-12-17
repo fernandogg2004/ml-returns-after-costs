@@ -38,11 +38,15 @@ estimate by at most \EUR{170}.
 \item \textbf{Horizon and history.} Ten-year paths drawn from a twelve-year history reuse months;
 the band is conservative and the point estimate biased upward in a synthetic check. The two-year
 secondary horizon has a validated band and tells the same story.
-\item \textbf{Policies.} P1--P4 are restricted rules, not optimal policies (\cref{ass:classes}). A
-better rule, for example a band around a cost-amortized target, might extract more.
+\item \textbf{Policies.} P1--P5 are restricted rules, not optimal policies (\cref{ass:classes}). P5,
+which values tax deferral and spreads costs over a horizon, did not improve on P2 in calibration, but a
+better rule might extract more.
 \item \textbf{Costs and behaviour.} Fees and spreads are verified for one broker at one date; the
 investor is assumed to follow the rule exactly, with no behavioural deviations.
 \end{itemize}
 
-\paragraph{Future work.} Deep volatility models (the unrun H3), an explicitly dynamic policy that
-values tax deferral and carryforwards, real ETF data from 2015, and other European tax regimes.
+\paragraph{Future work.} The binding constraint is data, not methods: $\mathcal O$ and $\Eblk$ have
+been searched and the holdout is spent, so further tests on them can only be exploratory. Since December
+2026 a scheduled job has recorded what each frozen policy P0--P4 would hold as new data arrive; only
+that record can support a new confirmatory test. Other directions are real ETF data from 2015, the same
+policies on individual stocks, and other European tax regimes.

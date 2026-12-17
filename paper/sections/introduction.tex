@@ -21,7 +21,7 @@ between an active policy and a passive savings plan, $\Delta(C_0)$, as a functio
 \paragraph{Design.} Five policies share one ML target portfolio and differ in how they trade towards
 it: a passive market-ETF savings plan (P0); monthly rebalancing to the target (P1); steering only the
 monthly contribution (P2); a no-trade band (P3); and a single-period mixed-integer optimizer with
-fixed costs and cardinality (P4, exploratory). An event-driven simulator executes them with the
+fixed costs and cardinality (P4, exploratory). A sixth policy, P5, is a later extension. An event-driven simulator executes them with the
 verified fee schedule, measured exchange spreads, exact FIFO tax lots, the two-month rule and
 annual settlement. Inference uses a two-level stationary bootstrap of whole months, in which every
 policy runs on the same paths, and simultaneous sup-$t$ bands over a ten-point capital grid
@@ -48,6 +48,8 @@ transmit almost none of the forecast to the portfolio, and a Shapley decompositi
 about a fifth of the P3--P1 gap at \EUR{1{,}000} to the \EUR{1} fee; at the point estimate, most of
 it is a frictionless gap that comes from P1's full exposure to the target itself.
 \item The holdout is consistent with all of the above.
+\item Extensions run afterwards (\cref{sec:ext}) are inconclusive: deep volatility models against GARCH
+(H3), deep return models against ridge, CVaR and robust targets, and a one-step lookahead policy.
 \end{enumerate}
 
 \paragraph{Contributions.} We claim three, stated narrowly. (C1) A clean statement, for an

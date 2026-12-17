@@ -1,0 +1,100 @@
+\section{Extensions}\label{sec:ext}
+
+The analyses in this section were run after the main results were known. H3 was registered by
+amendment before any deep volatility model was run. Everything else is diagnostic or exploratory: the
+rules were fixed before each run, but the samples $\mathcal O$ and $\Eblk$ had already been used, and
+the holdout was not touched. None of it changes a confirmatory result.
+
+\subsection{How much could the search explain?}
+The study examined 21 signals on $\mathcal O$: eight characteristics with either sign, and five models.
+The test of superior predictive ability \citep{hansen2005}, which accounts for that search, gives
+$p=0.47$ against the hypothesis that no signal has a positive mean IC. With the eight deep return
+models below, 29 signals, it gives $p=0.52$. The probability of backtest overfitting \citep{bailey2017}
+of the choices made on $\Kblk$ is 0.10 for the no-trade band $\delta$ and 0.78 for P4's settings.
+The second supports treating P4 as exploratory.
+
+\subsection{H3: deep volatility models}
+An LSTM and a temporal convolutional network (TCN) forecast next-month industry variance on
+$\mathcal O$ (284 months), against a Gaussian GARCH(1,1), under the QLIKE loss. The registered
+equivalence margin was $0.0157$, the loss of a 20\% error in variance. The mean loss differences are
+$-0.022$ (90\% interval $[-0.058,0.014]$) for the LSTM and $+0.013$ ($[-0.009,0.036]$) for the TCN.
+Neither a difference nor equivalence can be shown, so H3 is \textbf{inconclusive} for both. The LSTM's
+lower mean loss comes almost entirely from one month, March 2020.
+
+\subsection{Deep return forecasts}
+Networks of one to five hidden layers \citep{gkx2020} and a conditional autoencoder
+\citep{gkx2021} were refitted yearly on the same panel. In each family, the configuration with the
+lowest validation loss was used. The network has a mean rank IC of 0.018 and the autoencoder 0.025, the
+same as ridge to three decimals; both have a Holm $p$ of 0.10. The gain in $R^2_{oos}$ over ridge is
+0.07 points (Holm $p=0.35$) for the network and 0.18 points ($p=0.067$) for the autoencoder. None is
+significant at 5\%. Power was low: before the run, 80\% power required a true IC of about 0.04. With 49
+industries and eight characteristics, these results say little about panels of thousands of stocks.
+
+\subsection{Tail risk}
+The 97.5\% expected shortfall of the two market models, GARCH with normal and with Student-$t$ shocks,
+was tested with the $Z_2$ statistic of \citet{acerbiszekely2014}. Neither is rejected (Holm $p=1.0$).
+Only 3 losses exceeded VaR, against 7.1 expected, so this is weak evidence. Separately, the
+mean--variance target was replaced by one that minimizes a penalized CVaR \citep{rockafellaruryasev2000}.
+The holdings change a great deal, but no CE difference is detected (\cref{tab:ext}).
+
+\subsection{A robust target}
+Forecast error can be built into the target. Let $e=\mathbf 1/N$, let $P$ remove the cross-sectional
+mean, and let $w^R$ maximize the worst case of the objective in \cref{eq:target} over forecasts within a
+distance $\varepsilon=\kappa\|P\hat\mu\|$ of $\hat\mu$, as in the multi-prior approach of
+\citet{garlappi2007}.
+
+\begin{proposition}[The robust target penalizes distance from equal weight]\label{prop:robust}
+Let $\hat\Sigma\succ0$, $\gamma>0$ and $\varepsilon\ge0$, and let the errors $u$ satisfy
+$\mathbf 1^\top u=0$ and $\|u\|\le\varepsilon$. Then
+\[
+\arg\max_{w\in\Delta_N}\min_{u}\Big\{(\hat\mu+u)^\top w-\tfrac\gamma2w^\top\hat\Sigma w\Big\}
+=\arg\max_{w\in\Delta_N}\Big\{\hat\mu^\top w-\varepsilon\|w-e\|-\tfrac\gamma2w^\top\hat\Sigma w\Big\},
+\]
+the maximizer is unique, and it equals $e$ if and only if
+$\varepsilon\ge\|P(\hat\mu-\gamma\hat\Sigma e)\|$.
+\end{proposition}
+\noindent The proof is in \cref{app:proofs}. The radius was fixed in advance at $\kappa=1$. On
+simulated data this proved cautious: it helped only when the forecast was pure noise, and smaller radii
+did better.
+On $\Eblk$ the robust target gives no detectable change for P2 or P3. Nor does it consistently beat
+the same policies with an equal-weight target (descriptive): its CE is lower at the six initial capitals
+up to \EUR{2{,}500} and higher at the four above. So nothing here credits the forecast.
+
+\subsection{P5: a one-step lookahead policy}
+P1--P4 ignore the value of deferring tax and the length of time over which a trade pays off. P5
+approximates both. Each month it scores 73 candidate trades (none, or a sell width, a buy width and
+whether to sell only positions without gains) by
+\[
+J(d)=W\Big[a_h\,\hat\mu^\top w^d-h\,\tfrac\gamma2\,(w^d)^\top\hat\Sigma w^d\Big]-C(d)-\lambda\,\Delta T(d),
+\]
+and takes the best; contributions then follow P2's rule. Here $w^d$ are the weights after trade $d$, $W$
+is wealth, $C$ the fees and spread, $\Delta T$ the tax it triggers, $a_h$ the cumulated persistence of
+the forecast over $h$ months, and $\lambda<1$ the cost of paying a euro of tax now and not at the end.
+\emph{Approximation:} $J$ ignores later trades and takes $\hat\mu$ at face value, so P5 carries no
+optimality claim.
+
+The horizon $h$ was calibrated on $\Kblk$, with $h=0$ defined as P2. The rule \textbf{selected P2}: the
+best version that trades, $h=1$, has a CE \EUR{2{,}903} lower at $C_0=\EUR{1{,}000}$ (paired Monte Carlo
+standard error \EUR{175}). It was still run on $\Eblk$, as specified beforehand, labelled as not
+selected. Its point estimates are 10--26\% below P2 and P3 at every $C_0$, and every band contains zero
+(\cref{tab:ext}). On the single realized path the order differs: P5 ends above P2 at the five
+initial capitals from \EUR{2{,}500}. On a small problem with a known solution and correct forecasts,
+P5 comes within 9--11 basis points of the optimum on average. One reading, which was not tested, is that
+the rule trades too much on a forecast this weak: it trades in 31--47\% of months.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Exploratory comparisons on $\Eblk$: difference in CE, \EUR{} after tax, $\gamma=5$, $H=120$.
+Bands are simultaneous 95\% sup-$t$ over the ten-point grid within each row, with no correction across
+rows. MV is the mean--variance target of \cref{eq:target}. P5 uses $h=1$, which calibration did not select.}
+\label{tab:ext}
+\input{tables/extensions}
+\end{table}
+
+\subsection{What the extensions do and do not justify}
+All 60 bands behind \cref{tab:ext} contain zero, at widths of thousands of euros. The extensions
+therefore do \emph{not} show that deep models, tail-risk targets, robust targets or lookahead policies
+add nothing: except for H3 no equivalence margin was set, and for H3 equivalence could not be shown. What
+they show is that none of these refinements yields an improvement that these data can detect.

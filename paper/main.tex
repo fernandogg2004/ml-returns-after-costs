@@ -35,7 +35,8 @@
 \newcommand{\Kblk}{\mathcal{K}}
 \newcommand{\Eblk}{\mathcal{E}}
 \newcommand{\Hblk}{\mathcal{H}}
-\newcommand{\EUR}[1]{\texteuro\,#1}
+% \text keeps the euro sign in math mode, where a bare \texteuro prints as a pound sign
+\newcommand{\EUR}[1]{\text{\texteuro}\,#1}
 
 \title{The Value of Machine-Learning Signals\\
 under Fixed Transaction Costs, Periodic Contributions\\
@@ -54,6 +55,7 @@ manifests are in the accompanying repository.}
 \input{sections/decision}
 \input{sections/evaluation}
 \input{sections/results}
+\input{sections/extensions}
 \input{sections/discussion}
 
 \bibliographystyle{plainnat}

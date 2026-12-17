@@ -38,6 +38,17 @@ Small investors on European neobrokers face costs that are **fixed per order**: 
 | Does the forecast reach the portfolio? | Barely: the transfer coefficient is ≈ 0 for P2/P3, against 0.30 for the target. | Diagnostic |
 | Does it hold out of sample? | Yes, consistent. Holdout IC is 0.013 (t = 0.44); passive ends richest at most C₀ ≥ €1,000. | Descriptive (one path) |
 
+**Extensions, run afterwards.** None gives an improvement the data can detect:
+
+| Extension | Result | Strength |
+|---|---|---|
+| Deep volatility models (LSTM, TCN) vs GARCH | Inconclusive: neither a difference nor equivalence can be shown | H3, registered before the run |
+| Deep return models (five networks, a conditional autoencoder) vs ridge | Not significant (smallest Holm p 0.067) | Exploratory |
+| Adjusting for the search over 21 signals (29 with the deep models) | p = 0.47 (0.52): the data are compatible with no signal working | Diagnostic |
+| Market expected-shortfall models | Not rejected, on only 3 exceedances | Diagnostic |
+| CVaR target and robust target, in P2 and P3 | Every band contains zero | Exploratory |
+| P5, a one-step lookahead policy | Calibration preferred P2; on 2012–2023 every band contains zero | Exploratory |
+
 The sign pattern was the same in all 22 secondary scenarios: risk aversion, contribution size, horizon, fee, spread, tax on/off, the two-month rule and the plan fee.
 
 ## What it means
@@ -54,8 +65,8 @@ The sign pattern was the same in all 22 secondary scenarios: risk aversion, cont
 
 ## Credibility checks
 
-- **Pre-registration and deviations:** the design was pre-registered, and 11 deviations are documented and approved.
+- **Pre-registration and deviations:** the design was pre-registered, and all 15 deviations are documented, including two that corrected errors found after a run.
 - **No leakage:** point-in-time data, and a locked holdout opened once through a code guard. The forecasts reproduce the committed ones to 1e-10.
 - **Simulation recovery:** the bands were checked on a synthetic world (valid, conservative at H = 120).
-- **Tests:** 348 automated tests, including hand-computed Spanish tax cases.
-- **Overfitting control:** a deflated Sharpe ratio uses the logged trial count (N = 91). No realized-path Sharpe ratio passes it.
+- **Tests:** 531 automated tests, including hand-computed Spanish tax cases.
+- **Overfitting control:** a deflated Sharpe ratio uses the logged trial count (N = 91). No realized-path Sharpe ratio passes it. The count predates the extensions.

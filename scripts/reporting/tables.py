@@ -22,6 +22,7 @@ OUT = ROOT / "paper" / "tables"
 P2, P3 = ROOT / "experiments/phase2", ROOT / "experiments/phase3"
 CONF = ROOT / "experiments/phase6/confirmatory.yaml"
 HOLD = ROOT / "experiments/phase6/holdout/holdout.yaml"
+CVAR, ADP = ROOT / "experiments/tail/cvar_e.yaml", ROOT / "experiments/adp/adp_e.yaml"
 CHAR_NAMES = {"mom": "Momentum 12--1", "rev": "Reversal 1m", "vol1": "Volatility 1m",
               "vol12": "Volatility 12m", "beta": "Market beta", "bm": "Book-to-market",
               "size": "Average firm size", "nfirms": "Number of firms"}  # fmt: skip
@@ -124,8 +125,33 @@ def tab_holdout(out: Path = OUT, picks: Sequence[float] = (50.0, 1000.0, 10000.0
     return write(out, "holdout", tabular("rrrrrrr", head, rows))
 
 
+def tab_extensions(out: Path = OUT, picks: Sequence[float] = (50.0, 1000.0, 50000.0)) -> Path:
+    """Exploratory comparisons on E (tail_risk.md §4.2, adp.md §3-4): delta and sup-t band."""
+    cvar, adp = load(CVAR), load(ADP)
+    rows = []
+    for src, key, lab in (
+        (cvar, "P2: CVaR - MV", "P2: CVaR $-$ MV"), (cvar, "P3: CVaR - MV", "P3: CVaR $-$ MV"),
+        (adp, "P2: robust - MV", "P2: robust $-$ MV"),
+        (adp, "P3: robust - MV", "P3: robust $-$ MV"),
+        (adp, "P5 - P2", "P5 $-$ P2"), (adp, "P5 - P3", "P5 $-$ P3"),
+    ):  # fmt: skip
+        c, row = src["comparisons"][key], [lab]
+        for c0 in picks:
+            i = src["c0"].index(c0)
+            row += [eur(c["delta"][i]), f"[{eur(c['lower'][i])}, {eur(c['upper'][i])}]"]
+        rows.append(row)
+    group = (
+        "".join(rf" & \multicolumn{{2}}{{c}}{{$C_0={eur(c0)}$}}" for c0 in picks)
+        + r" \\ "
+        + "".join(rf"\cmidrule(lr){{{2 * k + 2}-{2 * k + 3}}}" for k in range(len(picks)))
+    )
+    head = ["Comparison", *["$\\hat\\Delta$", "band"] * len(picks)]
+    return write(out, "extensions", tabular("l" + "rr" * len(picks), head, rows, group))
+
+
 TABLES: dict[str, Callable[[Path], Path]] = {
     "h1": tab_h1, "layer_a": tab_layer_a, "confirmatory": tab_confirmatory, "holdout": tab_holdout,
+    "extensions": tab_extensions,
 }  # fmt: skip
 
 
